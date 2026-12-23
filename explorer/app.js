@@ -160,7 +160,6 @@ const I18N = {
       methodsCount: (n) => `${n} method${n === 1 ? '' : 's'}`,
       modelsCount: (n) => `${n} model${n === 1 ? '' : 's'}`,
       showingOf: (a, b) => a === b ? `${b} benchmarks` : `${a} / ${b}`,
-      copied: 'Copied!',
     },
     overview: {
       searchPlaceholder: 'Search benchmarks',
@@ -215,16 +214,14 @@ const I18N = {
       modelEmptyTitle: 'No models match your filter',
       modelEmptyBody: 'Try another model name or toggle off Open-Weights Only.',
       cellBenchmark: 'Benchmark',
-      cellTrack: 'Primary Track',
+      cellTrack: 'Track',
       cellSplit: 'Split',
       cellMetric: 'Metric',
       cellModelGroup: 'Model Group',
-      cellExactModel: 'Exact Model',
+      cellExactModel: 'Model',
       cellMethod: 'Method',
-      cellDate: 'Recorded Date',
-      cellInspectBtn: 'Inspect Full Benchmark',
+      cellDate: 'Recorded',
       cellVisualizeBtn: 'Visualize All Methods',
-      cellSourceBtn: 'Open Source Paper / Board',
     },
     viz: {
       byBenchmark: 'By Benchmark',
@@ -294,7 +291,6 @@ const I18N = {
       bestLabel: 'Best',
     },
     inspector: {
-      copyLink: 'Copy Link',
       overviewSection: 'Overview & Evaluation Coordinates',
       scale: 'Scale & Denominators',
       capabilities: 'Capabilities',
@@ -310,7 +306,7 @@ const I18N = {
         first_public_at: 'Verified first public release',
         publication_at: 'Publication date',
         data_release_at: 'Data release date',
-        legacy_recorded_at: 'Historical recorded date (†)',
+        legacy_recorded_at: 'Historical record (†)',
       },
     },
     footer: {
@@ -443,7 +439,6 @@ const I18N = {
       methodsCount: (n) => `${n} 个方法`,
       modelsCount: (n) => `${n} 个模型`,
       showingOf: (a, b) => a === b ? `${b} 项基准` : `${a} / ${b}`,
-      copied: '已复制链接',
     },
     overview: {
       searchPlaceholder: '搜索基准',
@@ -498,16 +493,14 @@ const I18N = {
       modelEmptyTitle: '无匹配模型',
       modelEmptyBody: '请尝试更换搜索词或取消「仅开源权重」筛选。',
       cellBenchmark: '基准',
-      cellTrack: '主轨道',
+      cellTrack: '评测任务',
       cellSplit: '测试切分',
       cellMetric: '评价指标',
       cellModelGroup: '模型分组',
       cellExactModel: '具体模型',
-      cellMethod: '方法 / 系统',
+      cellMethod: '方法',
       cellDate: '记录日期',
-      cellInspectBtn: '查看完整基准详情',
       cellVisualizeBtn: '对比该基准全部方法',
-      cellSourceBtn: '直达出处论文 / 榜单',
     },
     viz: {
       byBenchmark: '按基准',
@@ -577,7 +570,6 @@ const I18N = {
       bestLabel: '最高分',
     },
     inspector: {
-      copyLink: '复制链接',
       overviewSection: '概览与评测坐标',
       scale: '规模与分母',
       capabilities: '考察能力',
@@ -1761,7 +1753,7 @@ function benchmarkRows(rows) {
           <td class="col-name sticky-col">
             <div class="bm-cell-title">
               <div>
-                <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${breakableName(bm.name)}</button>
+                ${benchmarkLink(bm.id,'bm-name-btn')}
                 <div class="bm-sub-meta">
                   <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area, true))}</span><span class="compact-date">· ${escHtml(dateDisplay)}</span>${moreButton(bm)}
                 </div>
@@ -2018,7 +2010,7 @@ function renderMatrixView() {
               <div class="matrix-row-bm">
                 <span class="domain-dot ${bm.area}"></span>
                 <div>
-                  <button type="button" class="bm-name-btn" data-open-inspector="${escHtml(bm.id)}">${breakableName(bm.name)}</button>
+                  ${benchmarkLink(bm.id,'bm-name-btn')}
                   <div class="matrix-row-meta">${escHtml(metricHint)}</div>
                 </div>
               </div>
@@ -2067,8 +2059,10 @@ function directoryLink(item) {
 function breakableName(value) {
   return escHtml(value).replace(/([a-z0-9])([A-Z])/g,'$1<wbr>$2');
 }
-function benchmarkLink(id) {
-  return `<button type="button" class="index-name" data-open-inspector="${escHtml(id)}">${breakableName(state.byId.get(id).name)}</button>`;
+// Native links support long-press, copy and new tabs without sharing the current search.
+function benchmarkLink(id, cls='index-name') {
+  const href='?'+new URLSearchParams({lang:state.lang,benchmark:id});
+  return `<a class="${cls}" href="${escHtml(href)}" data-open-inspector="${escHtml(id)}">${breakableName(state.byId.get(id).name)}</a>`;
 }
 function scoreContext(entry) {
   return state.activeTab === 'models' ? entry?.method_name : entry?.model_display;
@@ -2370,7 +2364,7 @@ function renderDirectory() {
         const label=escHtml((on?cn('移出对比','Remove from comparison'):cn('加入对比','Compare'))+' · '+m.name);
         return `<tr><td><div class="item-head"><button class="pick" type="button" data-select-item="${escHtml(m.id)}" aria-label="${label}" title="${label}" aria-pressed="${on}"></button>
           <div>${directoryLink(m)}${models?`<small>${escHtml(m.family || '')}${m.open?' · '+cn('开放权重','Open weights'):''}</small>`:''}</div></div></td>
-          <td class="examples">${scoped?escHtml(scoreContext(m.results.get(scopeId)) || '—'):(overlap?matches:ids).slice(0,3).map(benchmarkLink).join(' · ') || '—'}</td>
+          <td class="examples">${scoped?escHtml(scoreContext(m.results.get(scopeId)) || '—'):(overlap?matches:ids).slice(0,3).map(id=>benchmarkLink(id)).join(' · ') || '—'}</td>
           <td>${scoped?resultCell(m,scopeId):`<button data-results="${escHtml(m.id)}">${overlap?matches.length:ids.length} ${choosing?"":"›"}</button>`}</td></tr>`;
       }).join('')}</tbody></table></div>` : `<div class="empty-state">${empty}</div>`);
   syncUrlParams();
@@ -2672,9 +2666,9 @@ function renderInspector(id) {
   const bm = state.byId.get(id);
   if (!bm) return;
 
-  const headerMeta = document.getElementById('inspector-header-meta');
+  const title = document.getElementById('inspector-title');
   const body = document.getElementById('inspector-body');
-  if (!headerMeta || !body) return;
+  if (!title || !body) return;
 
   document.getElementById('inspector-close').setAttribute('aria-label',cn('关闭','Close'));
   const track = bm.eval?.primary_track;
@@ -2684,8 +2678,7 @@ function renderInspector(id) {
   const links = extractArtifacts(bm).map(a =>
     `<a class="inspector-link-btn" href="${escHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escHtml(t('artifacts.' + a.kind))} ↗</a>`
   ).join('');
-  headerMeta.innerHTML = `<span class="domain-dot ${bm.area}"></span>
-    <strong>${escHtml(domainLabel(bm.area,true))}</strong>`;
+  title.textContent=bm.name;
   const models=rows.map(e=>e.model_display || e.model_id || '');
   const methods=rows.map(e=>e.method_name || e.method || e.id || '');
   const distinct=values=>new Set(values.filter(Boolean)).size;
@@ -2731,9 +2724,9 @@ function renderInspector(id) {
   const direction=t(lower?'common.lowerBetter':'common.higherBetter');
   const recordCount=cn(`${rows.length} 条成绩`,`${rows.length} ${rows.length===1?'result':'results'}`);
   body.innerHTML=`
-    <div>
-      <h2 class="inspector-title" id="inspector-title">${escHtml(bm.name)}</h2>
-      <div class="inspector-meta-line">${escHtml(date)} · ${escHtml(t('inspector.releaseProvenance.'+bm.release.field))}</div>
+    <div class="inspector-meta-line">
+      <span class="domain-tag"><i class="domain-dot ${bm.area}" aria-hidden="true"></i>${escHtml(domainLabel(bm.area,true))}</span>
+      <span>${escHtml(date)} · ${escHtml(t('inspector.releaseProvenance.'+bm.release.field))}</span>
     </div>
     <p class="inspector-summary">${escHtml(taskText(bm))}</p>
     ${links || related?`<div class="inspector-actions">
@@ -2806,49 +2799,39 @@ function renderCellModal(data) {
   const bodyEl = document.getElementById('cell-modal-body');
   if (!titleEl || !bodyEl) return;
 
-  titleEl.textContent = `${bm.name} × ${data.groupLabel}`;
+  titleEl.innerHTML = `${benchmarkLink(bm.id,'cell-benchmark')} × ${escHtml(data.groupLabel)}`;
+  document.getElementById('cell-modal-close').setAttribute('aria-label',cn('关闭','Close'));
+  const score=escHtml(formatScore(cell.score,unit==='score'?'':unit));
+  // A translated track title may already include the English split and metric.
+  const parts=new Set([trackLabel,track?.label?.en].filter(Boolean)
+    .flatMap(label=>label.split(' · ').map(part=>part.trim().toLowerCase())));
+  const fields=[
+    ['cellExactModel',cell.model_display || cell.model_id || data.groupLabel],
+    ['cellMethod',cell.method_name],
+    ['cellTrack',trackLabel],
+    ['cellMetric',track?.metric_label],
+    ['cellSplit',splitText(track)],
+    ['cellDate',cell.date || bm.eval?.verified_at],
+  ].filter(([key,value])=>value && value!=='—' && (
+    !['cellMetric','cellSplit'].includes(key) || !parts.has(value.trim().toLowerCase())
+  ));
 
   bodyEl.innerHTML = `
     <div class="cell-hero-score">
-      <div>
-        <div class="kpi-label">${escHtml(track?.metric_label || t('matrix.cellMetric'))}</div>
-        <div class="cell-score-big">${escHtml(formatScore(cell.score, unit))}</div>
-      </div>
+      <div class="cell-score-big">${src
+        ? `<a href="${escHtml(src)}" target="_blank" rel="noopener noreferrer" aria-label="${score} · ${escHtml(t('common.source'))}">${score} <span aria-hidden="true">↗</span></a>`
+        : score}</div>
       <div style="text-align:right;">
         <span class="domain-badge ${bm.area}"><span class="domain-dot ${bm.area}"></span>${escHtml(domainLabel(bm.area, true))}</span>
         ${data.openWeights ? `<div style="margin-top:6px;"><span class="open-badge">${escHtml(t('common.openWeights'))}</span></div>` : ''}
       </div>
     </div>
 
-    <div class="kv-list">
-      <div class="kv-k">${escHtml(t('matrix.cellExactModel'))}</div>
-      <div class="kv-v">${escHtml(cell.model_display || cell.model_id || data.groupLabel)}</div>
-
-      <div class="kv-k">${escHtml(t('matrix.cellMethod'))}</div>
-      <div class="kv-v">${escHtml(cell.method_name || '—')}</div>
-
-      <div class="kv-k">${escHtml(t('matrix.cellTrack'))}</div>
-      <div class="kv-v">${escHtml(trackLabel)}</div>
-
-      <div class="kv-k">${escHtml(t('matrix.cellSplit'))}</div>
-      <div class="kv-v">${escHtml(splitText(track) || '—')}</div>
-
-      <div class="kv-k">${escHtml(t('matrix.cellDate'))}</div>
-      <div class="kv-v mono">${escHtml(cell.date || bm.eval?.verified_at || '—')}</div>
-    </div>
-
-    <div class="cell-modal-actions">
-      ${src ? `<a class="btn-primary" href="${escHtml(src)}" target="_blank" rel="noopener noreferrer">${escHtml(t('matrix.cellSourceBtn'))} ↗</a>` : ''}
-      <button type="button" class="btn-ghost btn-sm" id="cell-inspect-bm">${escHtml(t('matrix.cellInspectBtn'))}</button>
-    </div>
+    <dl class="kv-list">${fields.map(([key,value])=>`
+      <dt class="kv-k">${escHtml(t('matrix.'+key))}</dt>
+      <dd class="kv-v">${escHtml(value)}</dd>`).join('')}
+    </dl>
   `;
-
-  document.getElementById('cell-inspect-bm')?.addEventListener('click', () => {
-    const id = data.bmId;
-    closeCellModal();
-    openInspector(id);
-  });
-
 }
 
 function setActiveTab(tab, push = true) {
@@ -3301,7 +3284,12 @@ function bindEvents() {
 
     const inspTrigger = e.target.closest('[data-open-inspector]');
     if (inspTrigger) {
-      if (inspTrigger.closest("dialog")) inspTrigger.closest("dialog").close();
+      if (inspTrigger.matches('a[href]')) {
+        if (e.defaultPrevented || e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+      }
+      if (inspTrigger.closest('#cell-modal')) closeCellModal();
+      inspTrigger.closest('dialog')?.close();
       openInspector(inspTrigger.dataset.openInspector);
       return;
     }
@@ -3336,23 +3324,6 @@ function bindEvents() {
   document.getElementById('cell-modal-close')?.addEventListener('click', closeCellModal);
   document.getElementById('cell-modal-backdrop')?.addEventListener('click', (e) => {
     if (e.target === e.currentTarget) closeCellModal();
-  });
-
-  // Copy permalink inside Inspector
-  let copyTimer;
-  document.getElementById('inspector-copy-link')?.addEventListener('click', async (e) => {
-    const btn=e.currentTarget;
-    const link=new URL(location.origin + location.pathname);
-    link.searchParams.set('lang',state.lang);
-    link.searchParams.set('benchmark',state.inspectorId);
-    clearTimeout(copyTimer);
-    try {
-      await navigator.clipboard.writeText(link.href);
-      btn.textContent=t('common.copied');
-    } catch {
-      window.prompt(cn('复制基准链接','Copy benchmark link'),link.href);
-    }
-    copyTimer=setTimeout(()=>{btn.textContent=t('inspector.copyLink');},1500);
   });
 
   // Keyboard shortcuts

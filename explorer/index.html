@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=readable-2" />
+  <link rel="stylesheet" href="./style.css?v=links-1" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -322,11 +322,8 @@
   <div class="modal-backdrop" id="inspector-backdrop" hidden>
     <div class="drawer" id="inspector-drawer" role="dialog" aria-modal="true" aria-labelledby="inspector-title">
       <div class="drawer-header">
-        <div class="drawer-header-meta" id="inspector-header-meta"></div>
-        <div class="drawer-header-actions">
-          <button type="button" class="btn-ghost btn-sm" id="inspector-copy-link" data-i18n="inspector.copyLink">Copy Link</button>
-          <button type="button" class="icon-btn" id="inspector-close" aria-label="Close inspector">&times;</button>
-        </div>
+        <h2 class="inspector-title" id="inspector-title"></h2>
+        <button type="button" class="icon-btn" id="inspector-close" aria-label="Close inspector">&times;</button>
       </div>
       <div class="drawer-body" id="inspector-body"></div>
     </div>
@@ -346,6 +343,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=readable-2"></script>
+  <script type="module" src="./app.js?v=links-1"></script>
 </body>
 </html>
