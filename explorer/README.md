@@ -48,6 +48,10 @@ Select **Compare** and choose two or more items. Each row uses one benchmark’s
 
 在「对比」中选择两项或更多。每行使用同一基准的主指标，不同组合分行显示，基准数去重。「矩阵」默认显示各列最佳成绩，也可以固定条件。同一行内，底色越深成绩越好。点击分数查看来源。
 
+Three selections fit side by side on a phone. Swipe wider tables or use the arrows in the first column.
+
+手机上可并排查看三项。宽表可横滑，也可以点首列表头的箭头逐列查看。
+
 Matched names do not guarantee identical splits, budgets or tool access. Check the original sources. With an unrestricted selection, columns may use different setups.
 
 即使模型和方法名称相同，数据划分、预算和工具权限仍可能有差别，请核对原文。选择「不限」时，各列成绩可能来自不同设置。

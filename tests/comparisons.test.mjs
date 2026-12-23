@@ -64,3 +64,15 @@ test('picker excludes a method that only has results on a unique base',()=>{
   const paired=compare('methods',['a-mem'],'same','task',true);
   assert.equal(paired.candidates.get('b').results.get('task').score,85);
 });
+
+test('setup hints follow the shared benchmarks after changing filters or adding a column',()=>{
+  const compare=fixture();
+  const all=compare('models',['x','y']);
+  assert.equal(all.options.get('a-mem'),1);
+  assert.equal(all.examples.get('a-mem'),'task');
+  const cost=compare('models',['x','y'],'same','cost');
+  assert.equal(cost.examples.get('b'),'cost');
+  assert.equal(cost.examples.has('a-mem'),false);
+  const trio=compare('models',['x','y','z'],'same','task');
+  assert.deepEqual([...trio.examples],[['b','task']]);
+});

@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=ordering-1" />
+  <link rel="stylesheet" href="./style.css?v=readable-2" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -209,8 +209,22 @@
       <!-- PANEL 2: Model x Benchmark SOTA Matrix -->
       <section class="tab-panel" id="panel-matrix" role="tabpanel" aria-labelledby="tab-models" hidden>
         <div class="control-surface">
-          <div class="index-meta"><button id="back-models"></button><strong id="matrix-heading"></strong></div>
-          <div class="matrix-controls-row">
+          <div id="group-views" class="view-tabs"></div>
+          <div class="index-search">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="7" cy="7" r="4.75"/><path d="m11 11 3 3"/>
+            </svg>
+              <input
+                type="search"
+                id="matrix-search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Filter rows..."
+                data-i18n-placeholder="matrix.filterRows"
+                aria-label="Filter matrix rows"
+              />
+            </div>
+          <div class="matrix-controls-row" id="matrix-filters">
             <div class="filter-group">
               <span class="filter-label" data-i18n="filters.domain">Domain</span>
               <div class="pill-row" id="matrix-domain-pills"></div>
@@ -230,19 +244,6 @@
                 <button type="button" class="seg-btn is-active" data-weights="all" data-i18n="matrix.allModels">All Models</button>
                 <button type="button" class="seg-btn" data-weights="open" data-i18n="matrix.openWeights">Open-Weights Only</button>
               </div>
-            </div>
-
-            <div class="matrix-search-wrap">
-              <input
-                type="search"
-                id="matrix-search"
-                class="search-input search-input-sm"
-                autocomplete="off"
-                spellcheck="false"
-                placeholder="Filter rows..."
-                data-i18n-placeholder="matrix.filterRows"
-                aria-label="Filter matrix rows"
-              />
             </div>
           </div>
 
@@ -279,7 +280,7 @@
 
       </section>
       <section id="directory" class="tab-panel" role="tabpanel" hidden>
-        <div id="directory-views"></div>
+        <div id="directory-views" class="view-tabs"></div>
         <div class="directory-query">
           <div class="index-search">
             <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
@@ -345,6 +346,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=ordering-1"></script>
+  <script type="module" src="./app.js?v=readable-2"></script>
 </body>
 </html>

@@ -55,7 +55,7 @@ export function buildComparisons(benchmarks, directories) {
 // Compute the selection list and displayed scores from the same rows.
 // Counts are distinct benchmarks even when multiple setups are shared.
 export function comparisonData(dir, items, control, inScope, choosing=false) {
-  const rows = [], options = new Map(), candidates = new Map();
+  const rows = [], options = new Map(), examples = new Map(), candidates = new Map();
   for (const row of dir.setups) {
     if (!inScope(row.id)) continue;
     const selected = items.filter(item=>row.entries.has(item.id)).length;
@@ -68,6 +68,7 @@ export function comparisonData(dir, items, control, inScope, choosing=false) {
     if (choosing && (!shared || eligible<2)) continue;
     if (eligible>=2 && shared) {
       options.set(row.key, (options.get(row.key)||0)+1);
+      if(!examples.has(row.key)) examples.set(row.key,row.id);
     }
     if (control==='any' || (control!=='same' && control!==row.key)) continue;
     if (selected) rows.push({...row, filled:selected});
@@ -80,5 +81,5 @@ export function comparisonData(dir, items, control, inScope, choosing=false) {
       if (shared) candidate.shared.add(row.id);
     }
   }
-  return {rows,options,candidates};
+  return {rows,options,examples,candidates};
 }
