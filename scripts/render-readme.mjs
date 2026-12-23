@@ -350,7 +350,7 @@ function intro(lang) {
   const links=[
     [zh?'搜索与对比':'Search & compare',web],
     [zh?'最新发布':'New releases',web+'&sort=date-desc'],
-    [zh?'低饱和度':'Below 50% saturation',web+'&saturation=frontier'],
+    [zh?'最佳得分低于 50%':'Best score below 50%',web+'&saturation=frontier'],
     [zh?'代码和数据公开':'Open code & data',web+'&openCodeData=1'],
   ];
   const shortcuts=links.map(([label,url])=>`[${label}](${url})`).join(' · ');
@@ -383,7 +383,7 @@ function directory(lang) {
       const url=base+encodeURIComponent(x.id);
       return `| [${clean(x.name)}](${url}) | ${date.date}${date.field==='legacy_recorded_at'?'†':''} | ${value} |`;
     });
-    const header=zh?'| 基准 | 发布日期 | 饱和度 |':'| Benchmark | Released | Saturation |';
+    const header=zh?'| 基准 | 发布日期 | 最佳得分 |':'| Benchmark | Released | Best score |';
     const table=[header,'|:---|:---|---:|',...rows].join('\n');
     return `${anchor('benchmark-'+suffix[area])}${anchor('registry-'+suffix[area])}
 ### ${dot[area]} ${zh?labels[i]:names[area]} (${group.length})
@@ -398,7 +398,7 @@ ${anchor('field-map')}${anchor('all-benchmarks')}
 
 ${domainLinks(lang)}
 
-${zh?'按发布时间倒序排列。饱和度按各基准的主指标计算，越高表示剩余提升空间越小。† 表示历史记录日期，— 表示无可比数值。':'Newest first. Saturation tracks progress on each benchmark’s primary metric. Higher values mean less headroom. † marks a historical record date. — means no comparable score.'}
+${zh?'按发布时间倒序排列。最佳得分取各基准主指标的最佳记录，统一换算为 0–100%，越高越好。例如，错误率 10% 显示为 90%。† 表示历史记录日期，— 表示无可比数值。':'Newest first. Best score is the best recorded result on each benchmark’s primary metric, scaled to 0–100% so higher is better. For example, a 10% error rate appears as 90%. † marks a historical record date. — means no comparable score.'}
 
 ${sections.join('\n\n')}`;
 }

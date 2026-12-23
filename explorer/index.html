@@ -173,10 +173,12 @@
         <div class="results-line">
           <div id="filter-domain" class="pill-row"></div>
           <div class="result-tools">
+            <button type="button" id="score-guide" aria-expanded="false" aria-controls="score-explanation" data-i18n="table.scoreGuide">How is it scored?</button>
             <span class="result-counter" id="overview-count" role="status">…</span>
             <button type="button" id="overview-reset" hidden data-i18n="common.resetFilters">Reset</button>
           </div>
         </div>
+        <p id="score-explanation" data-i18n="table.scoreExplanation" hidden></p>
         <div class="table-card">
           <div class="table-scroll">
             <table class="data-table" id="overview-table">
@@ -197,8 +199,8 @@
                     </button>
                   </th>
                   <th class="col-score is-sortable" data-sort="saturation">
-                    <button type="button" class="sort-btn" data-sort="saturation">
-                      <span data-i18n="table.saturationScore">Saturation</span>
+                    <button type="button" class="sort-btn" data-sort="saturation" aria-describedby="score-explanation">
+                      <span data-i18n="table.saturationScore">Best score</span>
                       <span class="sort-ind" aria-hidden="true"></span>
                     </button>
                   </th>

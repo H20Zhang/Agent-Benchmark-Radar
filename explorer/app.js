@@ -51,7 +51,7 @@ const I18N = {
     hero: {
       eyebrow: 'EVIDENCE-FIRST BENCHMARK TELEMETRY · ZERO-BUILD',
       title: 'Explore Full-Stack LLM Agent Evaluations Across 6 Domains',
-      subtitle: 'Filter benchmarks by domain, saturation tier, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.',
+      subtitle: 'Filter benchmarks by domain, best score, stage, evaluator, and open artifacts; inspect model-by-benchmark SOTA matrices and track method adoption with direct primary sources.',
     },
     kpi: {
       benchmarks: 'Total Benchmarks',
@@ -106,7 +106,7 @@ const I18N = {
     filters: {
       more: 'More filters',
       domain: 'Domain',
-      saturation: 'Saturation',
+      saturation: 'Best score',
       stage: 'Stage',
       evaluator: 'Evaluator',
       quick: 'Quick',
@@ -129,7 +129,7 @@ const I18N = {
         saturated: '🔴 Saturated',
         unbounded: '⚪ Unbounded',
       },
-      solvedTag: 'solved',
+      solvedTag: 'normalized',
       nativeLowerHint: 'Lower is better (native score)',
       unboundedNote: 'Unbounded / protocol',
       noScore: 'No structured score',
@@ -139,8 +139,8 @@ const I18N = {
     sortOptions: {
       'name-asc': 'Name A–Z',
       'name-desc': 'Name Z–A',
-      'sat-asc': 'Saturation ↑',
-      'sat-desc': 'Saturation ↓',
+      'sat-asc': 'Best score ↑',
+      'sat-desc': 'Best score ↓',
       'date-desc': 'Newest first',
       'date-asc': 'Oldest first',
       'tested-desc': 'Results ↓',
@@ -181,7 +181,9 @@ const I18N = {
       methods: 'Methods',
       tested: 'Results',
       scoreRange: 'Launch → Best',
-      saturationScore: 'Saturation',
+      saturationScore: 'Best score',
+      scoreGuide: 'How is it scored?',
+      scoreExplanation: 'Best score shows the best recorded result on the primary metric, scaled to 0–100% so higher is better. A 10% error rate appears as 90%. A dash means no scaled score is available. Select a benchmark for its original scores.',
     },
     artifacts: {
       paper: 'Paper',
@@ -333,7 +335,7 @@ const I18N = {
     hero: {
       eyebrow: '实证优先 · 零构建评测遥测面板',
       title: '探索六大数字世界 LLM Agent 评测基准',
-      subtitle: '按领域、饱和度分层、演进阶段、验证方式与开源资产即时筛选基准；透视「模型 × 基准」SOTA 热力矩阵，并直达原始论文与结果快照。',
+      subtitle: '按领域、最佳得分分层、演进阶段、验证方式与开源资产即时筛选基准；透视「模型 × 基准」SOTA 热力矩阵，并直达原始论文与结果快照。',
     },
     kpi: {
       benchmarks: '收录基准总数',
@@ -388,7 +390,7 @@ const I18N = {
     filters: {
       more: '更多筛选',
       domain: '领域',
-      saturation: '饱和度',
+      saturation: '最佳得分',
       stage: '阶段',
       evaluator: '验证方式',
       quick: '快捷筛选',
@@ -411,7 +413,7 @@ const I18N = {
         saturated: '🔴 近饱和',
         unbounded: '⚪ 无界/纯协议',
       },
-      solvedTag: '已解',
+      solvedTag: '换算后',
       nativeLowerHint: '越低越好（原生分数）',
       unboundedNote: '无界 / 纯协议',
       noScore: '暂无结构化成绩',
@@ -421,8 +423,8 @@ const I18N = {
     sortOptions: {
       'name-asc': '名称 A–Z',
       'name-desc': '名称 Z–A',
-      'sat-asc': '饱和度 ↑',
-      'sat-desc': '饱和度 ↓',
+      'sat-asc': '最佳得分 ↑',
+      'sat-desc': '最佳得分 ↓',
       'date-desc': '最新发布',
       'date-asc': '最早发布',
       'tested-desc': '结果数 ↓',
@@ -463,7 +465,9 @@ const I18N = {
       methods: '评测方法数',
       tested: '结果数',
       scoreRange: '首发基线 → 最高分',
-      saturationScore: '饱和度',
+      saturationScore: '最佳得分',
+      scoreGuide: '得分怎么算？',
+      scoreExplanation: '取各基准主指标的最佳记录，统一换算为 0–100%，越高越好。例如，错误率 10% 显示为 90%。横线表示暂无可换算的成绩。点开基准可查看原始分数。',
     },
     artifacts: {
       paper: '论文',
@@ -1354,8 +1358,8 @@ function renderOverviewFilters() {
   }
 
   filterSelect('sat-select', 'saturation', state.lang === 'zh'
-    ? { all:'全部饱和度', frontier:'低于 50%', climbing:'50% 至 <80%', saturated:'80% 及以上', unbounded:'无可比数值' }
-    : { all:'All levels', frontier:'Below 50%', climbing:'50% to <80%', saturated:'80% and above', unbounded:'No comparable score' });
+    ? { all:'全部分数', frontier:'低于 50%', climbing:'50% 至 <80%', saturated:'80% 及以上', unbounded:'无可比数值' }
+    : { all:'All scores', frontier:'Below 50%', climbing:'50% to <80%', saturated:'80% and above', unbounded:'No comparable score' });
 
   const stageEl = document.getElementById('filter-stage');
   if (stageEl) {
@@ -1527,9 +1531,9 @@ function renderComparison() {
     [zh ? '任务' : 'Task', b => escHtml((zh && b.zhSummary) || b.summary || '—')],
     [zh ? '评测方式' : 'Evaluator', b => b.evaluators.map(k => escHtml(state.facetLabels.get(k)?.[state.lang] || k)).join(', ')],
     [zh ? '发布日期' : 'Released', b => escHtml(b.release.date + (b.release.isLegacy ? '†' : ''))],
-    [zh ? '饱和度' : 'Saturation', b => Number.isFinite(b.saturationPct) ? formatSaturationPct(b.saturationPct) : '—'],
+    [zh ? '最佳得分（换算后）' : 'Best score (scaled)', b => Number.isFinite(b.saturationPct) ? formatSaturationPct(b.saturationPct) : '—'],
     [zh ? '主指标' : 'Metric', b => escHtml(b.eval?.primary_track?.metric_label || '')],
-    [zh ? '最佳记录' : 'Best recorded', b => {
+    [zh ? '原始成绩' : 'Raw result', b => {
       const track = b.eval?.primary_track, best = b.eval?.best_recorded;
       if (!Number.isFinite(best?.score)) return '—';
       return escHtml(formatScore(best.score, track?.unit || '')) + (track?.direction === 'lower' ? ' ↓' : '') +
@@ -3021,6 +3025,12 @@ function hideTooltip() {
    Event Wiring
    ========================================================================== */
 function bindEvents() {
+  const guide = document.getElementById('score-guide');
+  guide.addEventListener('click', () => {
+    const explanation = document.getElementById('score-explanation');
+    explanation.hidden = !explanation.hidden;
+    guide.setAttribute('aria-expanded', String(!explanation.hidden));
+  });
   document.getElementById('clear-picks').addEventListener('click', clearPicks);
   document.getElementById('compare-open').addEventListener('click', () => {
     renderComparison();

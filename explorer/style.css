@@ -3205,3 +3205,8 @@ body { font-family: var(--font-sans); }
   #overview-table .col-date .num-cell { font-size:.69rem; }
   #overview-table th, #overview-table tbody td { padding-inline:5px; }
 }
+
+.results-line { flex-wrap:wrap; }
+#score-guide { border:0; background:none; color:var(--accent-text); font-size:.82rem; padding:4px 0; white-space:nowrap; }
+#score-guide:hover, #score-guide[aria-expanded=true] { text-decoration:underline; text-underline-offset:3px; }
+#score-explanation { font-size:.85rem; line-height:1.6; color:var(--text-secondary); margin:0 0 12px; }

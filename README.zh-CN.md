@@ -12,7 +12,7 @@
   <img alt="Agent Benchmark Radar · 391 个基准 · 2026-12-21" src="assets/hero-zh-light.svg" width="100%" />
 </picture>
 
-**[搜索与对比](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [最新发布](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&sort=date-desc) · [低饱和度](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&saturation=frontier) · [代码和数据公开](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&openCodeData=1)**
+**[搜索与对比](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [最新发布](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&sort=date-desc) · [最佳得分低于 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&saturation=frontier) · [代码和数据公开](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&openCodeData=1)**
 
 </div>
 
@@ -28,14 +28,14 @@
 
 [记忆](#registry-memory) · [检索](#registry-rag) · [数据](#registry-data) · [编程](#registry-coding) · [界面](#registry-gui) · [工具](#registry-tool)
 
-按发布时间倒序排列。饱和度按各基准的主指标计算，越高表示剩余提升空间越小。† 表示历史记录日期，— 表示无可比数值。
+按发布时间倒序排列。最佳得分取各基准主指标的最佳记录，统一换算为 0–100%，越高越好。例如，错误率 10% 显示为 90%。† 表示历史记录日期，— 表示无可比数值。
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 ### 🟣 智能体记忆 (83)
 
 <!-- DIRECTORY:agent-memory:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [My Mom Is Not Your Mom](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=my-mom-is-not-your-mom) | 2026-12-16 | 90.8% |
 | [LME-Gov (SSGM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lme-gov) | 2026-12-13 | 76.8% |
@@ -130,7 +130,7 @@
 
 <!-- DIRECTORY:rag:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [LexBench-Web-Fetch](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lexbench-web-fetch) | 2026-12-17 | 75.6% |
 | [WebSearchActions](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=websearchactions) | 2026-12-16 | 66.9% |
@@ -221,7 +221,7 @@
 
 <!-- DIRECTORY:data-agent:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [StatValidBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=statvalidbench) | 2026-12-16 | 97.2% |
 | [DataAmbigBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=dataambigbench) | 2026-12-15 | 64.9% |
@@ -303,7 +303,7 @@
 
 <!-- DIRECTORY:coding-swe:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [TwinEnv-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=twinenv-bench) | 2026-12-17 | 67.4% |
 | [SWE-sweep-GUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=swe-sweep-gui) | 2026-12-15 | 13.1% |
@@ -367,7 +367,7 @@
 
 <!-- DIRECTORY:computer-use:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [DuplexGUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=duplexgui) | 2026-12-16 | 54.3% |
 | [ProSeek-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=proseek-bench) | 2026-12-16 | 42.6% |
@@ -428,7 +428,7 @@
 
 <!-- DIRECTORY:tool-workflow:START -->
 
-| 基准 | 发布日期 | 饱和度 |
+| 基准 | 发布日期 | 最佳得分 |
 |:---|:---|---:|
 | [C-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=c-bench) | 2026-12-16 | 18.6% |
 | [LifeArcBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh&benchmark=lifearcbench) | 2026-12-16 | 78% |

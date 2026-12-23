@@ -12,7 +12,7 @@
   <img alt="Agent Benchmark Radar · 391 benchmarks · 2026-12-21" src="assets/hero-en-light.svg" width="100%" />
 </picture>
 
-**[Search & compare](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [New releases](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&sort=date-desc) · [Below 50% saturation](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&saturation=frontier) · [Open code & data](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&openCodeData=1)**
+**[Search & compare](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en) · [New releases](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&sort=date-desc) · [Best score below 50%](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&saturation=frontier) · [Open code & data](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&openCodeData=1)**
 
 </div>
 
@@ -28,14 +28,14 @@ Select a benchmark to see its tasks, scores, and sources. In the explorer, use *
 
 [Memory](#registry-memory) · [RAG](#registry-rag) · [Data](#registry-data) · [Coding](#registry-coding) · [GUI](#registry-gui) · [Tools](#registry-tool)
 
-Newest first. Saturation tracks progress on each benchmark’s primary metric. Higher values mean less headroom. † marks a historical record date. — means no comparable score.
+Newest first. Best score is the best recorded result on each benchmark’s primary metric, scaled to 0–100% so higher is better. For example, a 10% error rate appears as 90%. † marks a historical record date. — means no comparable score.
 
 <a id="benchmark-memory"></a><a id="registry-memory"></a>
 ### 🟣 Agent Memory (83)
 
 <!-- DIRECTORY:agent-memory:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [My Mom Is Not Your Mom](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=my-mom-is-not-your-mom) | 2026-12-16 | 90.8% |
 | [LME-Gov (SSGM)](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lme-gov) | 2026-12-13 | 76.8% |
@@ -130,7 +130,7 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:rag:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [LexBench-Web-Fetch](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lexbench-web-fetch) | 2026-12-17 | 75.6% |
 | [WebSearchActions](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=websearchactions) | 2026-12-16 | 66.9% |
@@ -221,7 +221,7 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:data-agent:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [StatValidBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=statvalidbench) | 2026-12-16 | 97.2% |
 | [DataAmbigBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=dataambigbench) | 2026-12-15 | 64.9% |
@@ -303,7 +303,7 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:coding-swe:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [TwinEnv-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=twinenv-bench) | 2026-12-17 | 67.4% |
 | [SWE-sweep-GUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=swe-sweep-gui) | 2026-12-15 | 13.1% |
@@ -367,7 +367,7 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:computer-use:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [DuplexGUI](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=duplexgui) | 2026-12-16 | 54.3% |
 | [ProSeek-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=proseek-bench) | 2026-12-16 | 42.6% |
@@ -428,7 +428,7 @@ Newest first. Saturation tracks progress on each benchmark’s primary metric. H
 
 <!-- DIRECTORY:tool-workflow:START -->
 
-| Benchmark | Released | Saturation |
+| Benchmark | Released | Best score |
 |:---|:---|---:|
 | [C-Bench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=c-bench) | 2026-12-16 | 18.6% |
 | [LifeArcBench](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=en&benchmark=lifearcbench) | 2026-12-16 | 78% |
