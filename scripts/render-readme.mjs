@@ -304,7 +304,7 @@ function identity(x,lang,prefix='') { return `[${clean(x.name)}](${note(x,lang,p
 function pictureWithPrefix(name,lang,alt,prefix='') {
   return `<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${prefix}assets/${name}-${lang}-dark.svg" />\n  <source media="(prefers-color-scheme: light)" srcset="${prefix}assets/${name}-${lang}-light.svg" />\n  <img alt="${alt}" src="${prefix}assets/${name}-${lang}-light.svg" width="100%" />\n</picture>`;
 }
-const LIVE_EXPLORER_URL='https://h20zhang.github.io/Agent-Benchmark-Radar/';
+const LIVE_EXPLORER_URL='https://h20zhang.github.io/awesome-agent-benchmarks/';
 const liveExplorerHref=(lang)=>lang==='zh'?`${LIVE_EXPLORER_URL}?lang=zh`:LIVE_EXPLORER_URL;
 function domainLinks(lang,current=null) {
   const labels=lang==='zh'?['记忆','检索','数据','编程','界面','工具']:['Memory','RAG','Data','Coding','GUI','Tools'];
@@ -502,7 +502,7 @@ ${anchor('contribute')}
 
 ## ${zh?'参与贡献':'Contributing'}
 
-${zh?'欢迎[提名基准](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml)，或按 [agent.md](agent.md) 提交 PR。请附上原始论文或官方项目链接，说明任务和评分方式。':'[Nominate a benchmark](https://github.com/H20Zhang/Agent-Benchmark-Radar/issues/new?template=nominate-benchmark.yml) or [open a pull request](agent.md). Include the paper or official project link, the task and how it is scored.'}
+${zh?'欢迎[提名基准](https://github.com/H20Zhang/awesome-agent-benchmarks/issues/new?template=nominate-benchmark.yml)，或按 [agent.md](agent.md) 提交 PR。请附上原始论文或官方项目链接，说明任务和评分方式。':'[Nominate a benchmark](https://github.com/H20Zhang/awesome-agent-benchmarks/issues/new?template=nominate-benchmark.yml) or [open a pull request](agent.md). Include the paper or official project link, the task and how it is scored.'}
 
 [${zh?'贡献指南':'Contributing guide'}](CONTRIBUTING.md) · [${zh?'收录规则':'Curation'}](CURATION.md) · [${zh?'数据格式':'Schema'}](SCHEMA.md) · [${zh?'维护说明':'Maintenance'}](docs/README_PUBLICATION.md)
 

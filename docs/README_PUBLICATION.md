@@ -1,7 +1,7 @@
 # Benchmark directory and web explorer
 
 The English and Chinese README files list every benchmark once under its domain.
-Select a name to open the [web explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/)
+Select a name to open the [web explorer](https://h20zhang.github.io/awesome-agent-benchmarks/)
 with that benchmark selected. Links use the canonical ID and the README language,
 for example `?lang=zh&benchmark=locomo`. The inspector lives in `explorer/app.js`.
 

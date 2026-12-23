@@ -116,7 +116,7 @@ def _request_json(url: str, *, payload: dict[str, object] | None = None) -> obje
     mailto = _openalex_mailto()
     headers = {
         "Accept": "application/json",
-        "User-Agent": f"Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar; mailto:{mailto})",
+        "User-Agent": f"Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/awesome-agent-benchmarks; mailto:{mailto})",
     }
     if body is not None:
         headers["Content-Type"] = "application/json"
@@ -163,7 +163,7 @@ class _CitationTitleParser(HTMLParser):
 def _request_text(url: str) -> str:
     headers = {
         "Accept": "text/html,application/xhtml+xml",
-        "User-Agent": "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/Agent-Benchmark-Radar)",
+        "User-Agent": "Agent-Benchmark-Radar/1.0 (+https://github.com/H20Zhang/awesome-agent-benchmarks)",
     }
     request = Request(url, headers=headers, method="GET")
     delay = 2.0

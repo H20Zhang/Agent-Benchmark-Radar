@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 模型 × 基准 SOTA 矩阵
 
-[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](model-x-benchmark.md)
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/awesome-agent-benchmarks/?lang=zh) · [English](model-x-benchmark.md)
 
 **浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
 **分析** · **模型** · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)
