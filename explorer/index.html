@@ -18,7 +18,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="./style.css?v=tables-4" />
+  <link rel="stylesheet" href="./style.css?v=search-5" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -98,7 +98,7 @@
         <div class="control-surface">
           <div class="search-row">
             <div class="search-field">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <circle cx="7.25" cy="7.25" r="4.75" stroke="currentColor" stroke-width="1.5" />
                 <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
               </svg>
@@ -116,15 +116,16 @@
               <button type="button" class="search-clear" id="overview-search-clear" hidden aria-label="Clear search">&times;</button>
             </div>
 
-            <select id="domain-select" class="sort-select"></select>
-            <select id="sat-select" class="sort-select"></select>
-            <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
             <button id="expand-filters" type="button" aria-controls="overview-filters" aria-expanded="false" class="btn-ghost">
               <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M2 5h4m4 0h8M2 15h8m4 0h4"/><circle cx="8" cy="5" r="2"/><circle cx="12" cy="15" r="2"/></svg>
               <span></span>
             </button>
           </div>
           <div id="overview-filters" class="filter-groups" hidden>
+            <div class="filter-group">
+              <label for="sat-select" class="filter-label" data-i18n="filters.saturation">Best score</label>
+              <select id="sat-select" class="sort-select"></select>
+            </div>
               <div class="filter-group">
               <span class="filter-label" data-i18n="filters.stage">Stage</span>
               <div class="pill-row" id="filter-stage"></div>
@@ -145,10 +146,12 @@
 
         <div class="results-line">
           <div id="filter-domain" class="pill-row"></div>
+          <select id="domain-select" class="sort-select"></select>
           <div class="result-tools">
-            <button type="button" id="score-guide" aria-expanded="false" aria-controls="score-explanation" data-i18n="table.scoreGuide">How is it scored?</button>
+
             <span class="result-counter" id="overview-count" role="status">…</span>
             <button type="button" id="overview-reset" hidden data-i18n="common.resetFilters">Reset</button>
+            <select id="overview-sort" class="sort-select" aria-label="Sort benchmarks"></select>
           </div>
         </div>
         <p id="score-explanation" data-i18n="table.scoreExplanation" hidden></p>
@@ -172,6 +175,7 @@
                     </button>
                   </th>
                   <th class="col-score is-sortable" data-sort="saturation">
+                    <button type="button" id="score-guide" aria-expanded="false" aria-controls="score-explanation" aria-label="How is it scored?">?</button>
                     <button type="button" class="sort-btn" data-sort="saturation" aria-describedby="score-explanation">
                       <span data-i18n="table.saturationScore">Best score</span>
                       <span class="sort-ind" aria-hidden="true"></span>
@@ -446,6 +450,6 @@
   <!-- Floating Tooltip for Interactive SVG Charts -->
   <div class="chart-tooltip" id="chart-tooltip" hidden role="tooltip"></div>
 
-  <script type="module" src="./app.js?v=tables-4"></script>
+  <script type="module" src="./app.js?v=search-5"></script>
 </body>
 </html>

@@ -139,8 +139,8 @@ const I18N = {
     sortOptions: {
       'name-asc': 'Name A–Z',
       'name-desc': 'Name Z–A',
-      'sat-asc': 'Best score ↑',
-      'sat-desc': 'Best score ↓',
+      'sat-asc': 'Lowest score first',
+      'sat-desc': 'Highest score first',
       'date-desc': 'Newest first',
       'date-asc': 'Oldest first',
       'tested-desc': 'Results ↓',
@@ -423,8 +423,8 @@ const I18N = {
     sortOptions: {
       'name-asc': '名称 A–Z',
       'name-desc': '名称 Z–A',
-      'sat-asc': '最佳得分 ↑',
-      'sat-desc': '最佳得分 ↓',
+      'sat-asc': '低分优先',
+      'sat-desc': '高分优先',
       'date-desc': '最新发布',
       'date-asc': '最早发布',
       'tested-desc': '结果数 ↓',
@@ -451,7 +451,7 @@ const I18N = {
       copied: '已复制链接',
     },
     overview: {
-      searchPlaceholder: '搜索基准、任务或模型…',
+      searchPlaceholder: '搜索基准、任务、模型…',
       emptyTitle: '没有符合当前筛选条件的基准',
       emptyBody: '请尝试取消部分筛选标签或放宽搜索关键词。',
     },
@@ -1512,16 +1512,23 @@ function renderOverviewTable() {
   syncUrlParams();
   updateComparison();
   const extra = document.querySelector('#expand-filters span');
+  const guide = document.getElementById('score-guide');
+  guide.title = t('table.scoreGuide');
+  guide.setAttribute('aria-label', guide.title);
+  document.getElementById('overview-sort').setAttribute('aria-label', t('filters.sortBy'));
   document.getElementById('inspector-close').setAttribute('aria-label',state.lang==='zh'?'关闭':'Close');
   const f = state.overview;
-  const count = Number(f.stage !== 'all') + Number(f.evaluator !== 'all') + quickOptions.filter(k => f[k]).length;
+  const count = Number(f.saturation !== 'all') + Number(f.stage !== 'all') + Number(f.evaluator !== 'all') + quickOptions.filter(k => f[k]).length;
   extra.parentElement.classList.toggle('has-options', count > 0);
   extra.textContent = (state.lang === 'zh' ? '筛选' : 'Filters') + (count ? ' (' + count + ')' : '');
   renderOverviewFilters();
   const rows = getFilteredOverview();
 
   const countEl = document.getElementById('overview-count');
-  if (countEl) countEl.textContent = t('common.showingOf', rows.length, state.benchmarks.length);
+  if (countEl) {
+    countEl.textContent = t('common.showingOf', rows.length, state.benchmarks.length);
+    countEl.hidden = rows.length === state.benchmarks.length;
+  }
 
   const hasAnyFilter =
     Boolean(state.overview.search.trim()) ||
