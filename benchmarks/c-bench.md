@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 面向多步智能体轨迹状态条件合规验证的三值评审基准（35,375 条样本、Banking/Clinical/Web Shopping/Code 四域、四字段状态量表与最小单状态反事实配对），揭示 11 款大模型裁判在 Pair-Exact 上仅 5.33%–18.58%（人类专家 85.62%）。 |
 | **评测维度** | `业务规则与合规执行` · `职场办公自动化` · `工具安全与越权防护` · `多源与异构数据` · `离线执行轨迹` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25888v1) · [💻 代码](https://github.com/zhcz328/C-Bench) · [📊 结构化结果 JSON](../data/results/c-bench.json) · [📚 引用 5](https://openalex.org/W7252632546) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25888v1) · [💻 代码](https://github.com/zhcz328/C-Bench) · [📊 结构化结果 JSON](../data/results/c-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f5a52236b40da2badb7f04ae9c05881ecb666d4d) |
 | **相关评测** | [AS1Bench](as1bench.md) · [RudderBench](rudderbench.md) · [VerticalExploit (VertEx)](verticalexploit.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

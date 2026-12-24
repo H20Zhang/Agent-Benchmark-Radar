@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Measures economic security of business-operating LLM agents across 48 hand-crafted scenarios in 6 verticals (Sales/CRM, Procurement, Logistics, Retail, Billing, AP) modeled on real SaaS MCP modules (Ramp, Stripe, Odoo, Xero), scoring both task completion and exact monetary loss under genuine and adversarial counterparties. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Tool safety and injection defense` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12320v1) · [📊 Results JSON](../data/results/econsecbench.json) · [📚 Citations: 0](https://openalex.org/W7248879309) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.12320v1) · [📊 Results JSON](../data/results/econsecbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/044251f39d37223dc995bc7e97d7b90de9cb8035) |
 | **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [EnterpriseSim](enterprisesim.en.md) · [CloudGym](cloudgym.en.md) · [Cooperation Bench](cooperation-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

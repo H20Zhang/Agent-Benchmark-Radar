@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | TokenWave AI's 150-task production-scale library-from-scratch benchmark (median 74K LoC across Python, Go, Rust, Java, and JS, including 44 repos created in 2026), grading 10-hour offline multi-agent builds feature by feature via Feature Acceptance Rate (FAR). |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38050v2) · [💻 Code](https://github.com/TokenWave-AI/NL2Repo-Pro) · [📦 Data](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) · [🏆 Leaderboard](https://tokenwave-ai.github.io/NL2Repo-Pro/) · [📊 Results JSON](../data/results/nl2repo-pro.json) · [📚 Citations: 2](https://openalex.org/W7241948012) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38050v2) · [💻 Code](https://github.com/TokenWave-AI/NL2Repo-Pro) · [📦 Data](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) · [🏆 Leaderboard](https://tokenwave-ai.github.io/NL2Repo-Pro/) · [📊 Results JSON](../data/results/nl2repo-pro.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ade07d552f362d1754661e18a4ea85312059fd73) |
 | **Related Benchmarks** | [SpaghettiCodeBench](spaghetticodebench.en.md) · [Spec2Repo](spec2repo.en.md) · [E2E-SWE](e2e-swe.en.md) · [GoodCodeBench](goodcodebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

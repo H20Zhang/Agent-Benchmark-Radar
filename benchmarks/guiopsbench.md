@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-28` |
 | **核心考察** | 面向 AWS、Google Cloud、阿里云与火山引擎四大真实云管理控制台的 GUI 运维基准（21,680 样本 / 101.86 GB），涵盖控制台理解、动作定位与 SOP 实时执行三类任务，揭示 7 款中档 VLM 定位均不足 20%（最高 19.09%）、纯视觉任务成功率最高仅 13.7%，引入 DOM+SoM TrajMAS 升至 50.1%。 |
 | **评测维度** | `网页交互执行` · `视觉定位与元素识别` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38462v1) · [📦 数据](https://drive.google.com/drive/folders/158Mzb67Oxt52x2w2OVGVNCv7dRYuxXMu) · [📊 结构化结果 JSON](../data/results/guiopsbench.json) · [📚 引用 0](https://openalex.org/W7241973101) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38462v1) · [📦 数据](https://drive.google.com/drive/folders/158Mzb67Oxt52x2w2OVGVNCv7dRYuxXMu) · [📊 结构化结果 JSON](../data/results/guiopsbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/6fff4784015302a0851a0488442c33a64f5b37bd) |
 | **相关评测** | [VisualWebArena](visualwebarena.md) · [DeepWork](deepwork.md) · [DuplexGUI](duplexgui.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 

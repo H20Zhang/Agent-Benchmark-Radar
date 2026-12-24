@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-09` |
 | **Core Focus** | Professional desktop post-production benchmark of 53 real client editing jobs across CapCut, DaVinci Resolve, Premiere Pro, and Kdenlive (GUI+CLI) plus 12 app-independent tasks, graded against released edits with 0.97 Spearman agreement against blind professional editors. |
 | **Evaluation Facets** | `Desktop OS control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.14340v1) · [🏆 Leaderboard](https://agenticvbench.com) · [📊 Results JSON](../data/results/agenticvbench-pro.json) · [📚 Citations: 0](https://openalex.org/W7250142136) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.14340v1) · [🏆 Leaderboard](https://agenticvbench.com) · [📊 Results JSON](../data/results/agenticvbench-pro.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/33d691a72908ae4e8c5ccd2b24775d358f79a114) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [ShellOrScreen](shellorscreen.en.md) · [MacAgentBench](macagentbench.en.md) · [WindowsWorld](windowsworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-04-15†` |
 | **核心考察** | 考察智能体在嘈杂网络中自主选择模态、检索多模态证据并进行多跳推理。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `迭代式搜索` · `实时与变化语料` · `多模态检索` · `可靠性与鲁棒性` · `网页与实时搜索` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.13418) · [💻 代码](https://github.com/HanNight/MERRIN) · [📊 结构化结果 JSON](../data/results/merrin.json) · [📚 引用 6](https://openalex.org/W7154567443) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2604.13418) · [💻 代码](https://github.com/HanNight/MERRIN) · [📊 结构化结果 JSON](../data/results/merrin.json) · [📚 引用 7](https://www.semanticscholar.org/paper/13ae8d5aff5aa23ecc8b704711dbfe5e3120e2ba) |
 | **相关评测** | [MC-Search](mc-search.md) · [VisDocAgentBench](visdocagentbench.md) · [EvoBrowseComp](evobrowsecomp.md) · [LiveBrowseComp](livebrowsecomp.md) |
 <!-- BENCHMARK-CARD:END -->
 

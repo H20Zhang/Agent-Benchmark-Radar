@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 面向真实 GPU 软件栈（CUTLASS、CCCL、FlashInfer、Triton、TensorFlow 等 30 仓库）的 417 项多语言仓库级维护与 Perf-Replay 性能加速基准，在真卡 A100/H100 容器上揭示编译 100% 而测试解决最高 58.3% 的新瓶颈。 |
 | **评测维度** | `Issue 修复与补丁` · `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `代码与研究仓库` · `执行成功` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41278v1) · [💻 代码](https://github.com/chenfengshijie/SWE-GPU-Bench) · [📦 数据](https://huggingface.co/datasets/Froze/SWE-GPU-Bench) · [📊 结构化结果 JSON](../data/results/swe-gpu-bench.json) · [📚 引用 0](https://openalex.org/W7242000268) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.41278v1) · [💻 代码](https://github.com/chenfengshijie/SWE-GPU-Bench) · [📦 数据](https://huggingface.co/datasets/Froze/SWE-GPU-Bench) · [📊 结构化结果 JSON](../data/results/swe-gpu-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f0d44ea21c5e71bf0393a653f9f800a15263da55) |
 | **相关评测** | [Multi-SWE-bench](multi-swe-bench.md) · [SWE-bench Multilingual](swe-bench-multilingual.md) · [GameSWE](gameswe.md) · [SWE-bench-Live](swe-bench-live.md) |
 <!-- BENCHMARK-CARD:END -->
 

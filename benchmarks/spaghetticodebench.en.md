@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-13` |
 | **Core Focus** | Two-stage maintainability benchmark decoupling 41-round from-zero repository construction (30 families across Python, C, Go, Bash; 1,230 build rounds) from independent third-party maintenance on 150 held-out future tasks under a 20-turn cap; across 10 builders, Future Pass@20 spans 50.3%–74.7% (vs 93.3% ref41) at 1.09×–1.95× Token Tax. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25624v1) · [💻 Code](https://github.com/COOLPKU/SpaghettiCodeBench) · [📊 Results JSON](../data/results/spaghetticodebench.json) · [📚 Citations: 0](https://openalex.org/W7252633005) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25624v1) · [💻 Code](https://github.com/COOLPKU/SpaghettiCodeBench) · [📊 Results JSON](../data/results/spaghetticodebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d2c84fc5cdc937760e105dfff74bc83ea148fca6) |
 | **Related Benchmarks** | [Spec2Repo](spec2repo.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [E2E-SWE](e2e-swe.en.md) · [Search-Engine Bench](search-engine-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

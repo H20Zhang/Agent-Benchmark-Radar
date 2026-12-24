@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-11-24` |
 | **Core Focus** | Evaluates policy-governed tool-use agents against stateful, response-adaptive multi-turn conversational social engineering (TACT-Base and benign-primer TACT-TrustPrime) across 2,024 adversarial and 828 benign tasks over 33 executable database tools using AFR, RR, and Paired Selective Trustworthiness (PST). |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Tool safety and injection defense` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.31756v1) · [💻 Code](https://github.com/IliaHashemiRad/TACTBench) · [📊 Results JSON](../data/results/tact-bench.json) · [📚 Citations: 0](https://openalex.org/W7239808972) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.31756v1) · [💻 Code](https://github.com/IliaHashemiRad/TACTBench) · [📊 Results JSON](../data/results/tact-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b6334d2262b484e02bd2419795db45f6e11d87cf) |
 | **Related Benchmarks** | [CRM-Agent-Bench](crm-agent-bench.en.md) · [CareCall-Bench](carecall-bench.en.md) · [CRMArena-Pro](crmarena-pro.en.md) · [CoworkerBench](coworkerbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-15` |
 | **核心考察** | 面向 110 款成熟 Linux 桌面 GUI 软件与 2,312 个历史复现缺陷的无源码 6 小时自主黑盒测试基准；11 款前沿模型 21 组配置中最佳 GPT-6.2-Astra (max) 仅发现 13.06% 缺陷、多数低于 5%，信息阶梯消融证实核心瓶颈在于自主设计触发场景及 GUI 精细操控与视听感知。 |
 | **评测维度** | `调试与缺陷修复` · `测试生成与验证` · `代码与研究仓库` · `多模态与 GUI` · `检索质量` · `执行成功` · `轨迹质量` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23840v1) · [💻 代码](https://github.com/Einsia/SWE-sweep-GUI) · [📦 数据](https://huggingface.co/datasets/Einsia/SWE-sweep-GUI) · [📊 结构化结果 JSON](../data/results/swe-sweep-gui.json) · [📚 引用 0](https://openalex.org/W7252496212) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23840v1) · [💻 代码](https://github.com/Einsia/SWE-sweep-GUI) · [📦 数据](https://huggingface.co/datasets/Einsia/SWE-sweep-GUI) · [📊 结构化结果 JSON](../data/results/swe-sweep-gui.json) · [📚 引用 0](https://www.semanticscholar.org/paper/88606dc7daae457dd063bf687b8243919036f694) |
 | **相关评测** | [CyberPlayground](cyberplayground.md) · [VeilPRBench](veilprbench.md) · [LiveCodeBench](livecodebench.md) · [MedSWE-Bench](medswe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

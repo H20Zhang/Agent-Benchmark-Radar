@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-13` |
 | **核心考察** | 经 HomeTrans 跨生态协议将 7 款开源 Android 应用行为迁移为 OpenHarmony 原生 ArkTS 任务包（7 套 UI Base、70 项 Spec、301 个设备可执行 Hypium 功能点）；560 次跨模型-脚手架运行中 97.9% 可编译却仅 8.9% 完整解决，最强配置仅通过 37.5% 功能点且排名随脚手架反转。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20489v1) · [💻 代码](https://github.com/SMAT-Lab/SWE-OpenHarmony) · [📊 结构化结果 JSON](../data/results/swe-openharmony.json) · [📚 引用 0](https://openalex.org/W7252446825) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20489v1) · [💻 代码](https://github.com/SMAT-Lab/SWE-OpenHarmony) · [📊 结构化结果 JSON](../data/results/swe-openharmony.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b1d0e90e721d95066e3ad9e771e12acc7c7388df) |
 | **相关评测** | [Spec2Repo](spec2repo.md) · [SpaghettiCodeBench](spaghetticodebench.md) · [CyberPlayground](cyberplayground.md) · [MedSWE-Bench](medswe-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

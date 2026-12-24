@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-13` |
 | **Core Focus** | Cross-ecosystem ArkTS mobile coding-agent benchmark transferring Android behavioral evidence via HomeTrans into 7 OpenHarmony UI Bases, 70 Specs, and 301 device-executable Hypium functional points; across 560 runs (4 models × 2 harnesses), 97.9% of edited projects compile yet top GPT-5.6-Sol/OpenCode passes only 37.5% of points (15.7% Full Specs) with sharp cross-harness rank reversals. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20489v1) · [💻 Code](https://github.com/SMAT-Lab/SWE-OpenHarmony) · [📊 Results JSON](../data/results/swe-openharmony.json) · [📚 Citations: 0](https://openalex.org/W7252446825) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20489v1) · [💻 Code](https://github.com/SMAT-Lab/SWE-OpenHarmony) · [📊 Results JSON](../data/results/swe-openharmony.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b1d0e90e721d95066e3ad9e771e12acc7c7388df) |
 | **Related Benchmarks** | [Spec2Repo](spec2repo.en.md) · [SpaghettiCodeBench](spaghetticodebench.en.md) · [CyberPlayground](cyberplayground.en.md) · [MedSWE-Bench](medswe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

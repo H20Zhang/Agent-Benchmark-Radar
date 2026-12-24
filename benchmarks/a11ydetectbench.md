@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 基于 WebArena 四款应用与 WCAG Accessibility Insights 手工审核流程构建的 686 项浏览器代理无障碍缺陷报告基准，通过 L1–L3 信息披露、121 项修复态无缺陷对照与结构化清单匹配，揭示 Focus 清单 L3 召回仅 0.01–0.10 且瓶颈在交互证据获取而非规范知识。 |
 | **评测维度** | `网页交互执行` · `环境状态核验` · `动态界面与安全鲁棒` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35506v1) · [💻 代码](https://github.com/cckkq/A11yDetectBench) · [📊 结构化结果 JSON](../data/results/a11ydetectbench.json) · [📚 引用 1](https://openalex.org/W7241617025) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35506v1) · [💻 代码](https://github.com/cckkq/A11yDetectBench) · [📊 结构化结果 JSON](../data/results/a11ydetectbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/8feaa21ffe73f7139de85e7298e929cd1f636808) |
 | **相关评测** | [DeepWork](deepwork.md) · [DuplexGUI](duplexgui.md) · [OSWorld 2.0](osworld-2.md) · [Seam](seam.md) |
 <!-- BENCHMARK-CARD:END -->
 

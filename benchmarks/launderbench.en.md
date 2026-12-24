@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-11-28` |
 | **Core Focus** | Diagnoses source-dependence citation laundering and provenance-to-generation handoff failures across 100 prior-free weak-origin scenarios (20 domains × 3 topologies), 96 matched independent-primary controls, and a 100-pair graph-only rewiring probe. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Trajectory diagnosis` · `Reliability and robustness` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38579v1) · [💻 Code](https://github.com/Jiajun-Jiao/launderbench) · [📦 Data](https://github.com/Jiajun-Jiao/launderbench/tree/main/outputs/society) · [📊 Results JSON](../data/results/launderbench.json) · [📚 Citations: 2](https://openalex.org/W7241948731) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.38579v1) · [💻 Code](https://github.com/Jiajun-Jiao/launderbench) · [📦 Data](https://github.com/Jiajun-Jiao/launderbench/tree/main/outputs/society) · [📊 Results JSON](../data/results/launderbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/855eb9649fa499b66933158ea265e4f33e8e8855) |
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [MC-Search](mc-search.en.md) · [EvidenceQuest](evidencequest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

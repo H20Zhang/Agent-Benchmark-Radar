@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🏛️ Foundation · `2024-12-18` |
 | **Core Focus** | Benchmarks end-to-end workplace agents across 175 long-horizon professional tasks spanning 7 job departments (SDE, HR, PM, Admin, DS, Finance, Other) inside a self-hosted simulated software startup running GitLab, ownCloud, Plane, RocketChat, and LLM-simulated colleagues. |
 | **Evaluation Facets** | `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Multi-step API composition` · `Web and live search` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2412.14161) · [💻 Code](https://github.com/TheAgentCompany/TheAgentCompany) · [🏆 Leaderboard](https://the-agent-company.com/) · [📊 Results JSON](../data/results/theagentcompany.json) · [📚 Citations: 461](https://www.semanticscholar.org/paper/c13e8d0d00687e8fc04b4e263818abd451d8e4de) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2412.14161) · [💻 Code](https://github.com/TheAgentCompany/TheAgentCompany) · [🏆 Leaderboard](https://the-agent-company.com/) · [📊 Results JSON](../data/results/theagentcompany.json) · [📚 Citations: 488](https://www.semanticscholar.org/paper/c13e8d0d00687e8fc04b4e263818abd451d8e4de) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [FrontierCowork](frontiercowork.en.md) · [MS-Eval](ms-eval.en.md) · [LifeArcBench](lifearcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

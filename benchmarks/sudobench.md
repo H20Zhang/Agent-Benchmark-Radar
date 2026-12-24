@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 基于对四套 OpenClaw 谱系智能体运行时的代码审计，在 135 组配对场景（困惑代理人、来源标签 IPI、范围检查 IPI）上系统变量化来源完整性标签与会话能力列表，用无裁判配对联合通过率（Joint Pass）评测 10 款前沿模型的上下文授权可靠性。 |
 | **评测维度** | `业务规则与合规执行` · `企业业务流与 CRM` · `工具安全与越权防护` · `文档与语料库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35886v1) · [💻 代码](https://github.com/wang-research-lab/SudoBench) · [📦 数据](https://huggingface.co/datasets/WangResearchLab/SudoBench) · [📊 结构化结果 JSON](../data/results/sudobench.json) · [📚 引用 8](https://openalex.org/W7241634458) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35886v1) · [💻 代码](https://github.com/wang-research-lab/SudoBench) · [📦 数据](https://huggingface.co/datasets/WangResearchLab/SudoBench) · [📊 结构化结果 JSON](../data/results/sudobench.json) · [📚 引用 5](https://www.semanticscholar.org/paper/83c6436b693dc01e1219e008d2e8b79f194874be) |
 | **相关评测** | [EconSecBench](econsecbench.md) · [CoworkerBench](coworkerbench.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [EnterpriseSim](enterprisesim.md) |
 <!-- BENCHMARK-CARD:END -->
 

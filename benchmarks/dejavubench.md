@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 六大超长程可执行套件（每轮 6–35M 新词元）构成的在线经验记忆基准，跨 9 款前沿与开源模型评测含政策变更的跨任务持续学习与跨尝试自我改进，揭示外部记忆极高跨种子方差与不可靠增益。 |
 | **评测维度** | `状态更新` · `记忆驱动行动` · `生命周期完整性` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10884v1) · [📊 结构化结果 JSON](../data/results/dejavubench.json) · [📚 引用 0](https://openalex.org/W7248813617) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10884v1) · [📊 结构化结果 JSON](../data/results/dejavubench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4bb8ca73bcf34781f314427fe1026d9748c47345) |
 | **相关评测** | [StaleWorld](staleworld.md) · [CompAct-Bench](compact-bench.md) · [MemoryDojo](memorydojo.md) · [AstroMemBench](astromembench.md) |
 <!-- BENCHMARK-CARD:END -->
 

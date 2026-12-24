@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-11` |
 | **核心考察** | 基于 1,000 张真实商业智能关系表与电子表格（364,804 单元格、1,409 处人工核验自然错误）构建大规模无监督数据清洗基准，横评 20 余种约束算法、商用工具、LLM 与编程代理。 |
 | **评测维度** | `数据代码生成` · `数据理解与探索` · `数据工程与 Warehouse` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.17791v1) · [💻 代码](https://github.com/kckevinchen/cleanbenchfull) · [📊 结构化结果 JSON](../data/results/cleanbench.json) · [📚 引用 0](https://openalex.org/W7251523622) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.17791v1) · [💻 代码](https://github.com/kckevinchen/cleanbenchfull) · [📊 结构化结果 JSON](../data/results/cleanbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/25969ba68abe1c0f263e52fd90d7291e67cfe92b) |
 | **相关评测** | [CSVStorm](csvstorm.md) · [AI4Sci-Bench](ai4sci-bench.md) · [FDABench2](fdabench2.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.md) |
 <!-- BENCHMARK-CARD:END -->
 

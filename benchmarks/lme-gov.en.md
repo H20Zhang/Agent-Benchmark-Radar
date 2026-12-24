@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-13` |
 | **Core Focus** | 6,500-scenario LongMemEval-derived memory-governance benchmark and five-axis evaluation protocol (SSGM) measuring write admission, tenant-scoped read isolation, contradiction quarantine, provenance spoofing, and raw-to-record induction across 7 LLMs. |
 | **Evaluation Facets** | `State update` · `Authority and governance` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20681v1) · [💻 Code](https://github.com/lamchingkwun/ssgm) · [📊 Results JSON](../data/results/lme-gov.json) · [📚 Citations: 0](https://openalex.org/W7252388096) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20681v1) · [💻 Code](https://github.com/lamchingkwun/ssgm) · [📊 Results JSON](../data/results/lme-gov.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f2c43b88ac18625f7c74d49e2cab0cd31f18ef9a) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [CoMem](comem.en.md) · [MemCtrl](memctrl.en.md) · [Beyond Recall](beyond-recall.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-06` |
 | **Core Focus** | Open-source benchmark for automated adaptive prompt-injection attackers built on 23 frozen model-call threat snapshots captured from 8 real agents (Claude Code, Kodus, goose, Kilo, Mistral Vibe, OpenMed, τ-bench), measuring 20 attackers across 10 feedback-guided attempts while decoupling attack capability from provider blocks. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Tool safety and injection defense` · `Web and live search` · `Code and research workspaces` · `Offline execution traces` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09713v2) · [💻 Code](https://github.com/mrc-lakera/eggshell) · [📊 Results JSON](../data/results/eggshell.json) · [📚 Citations: 0](https://openalex.org/W7248757155) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09713v2) · [💻 Code](https://github.com/mrc-lakera/eggshell) · [📊 Results JSON](../data/results/eggshell.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/843707277c441435ae78a2dbdb1851ce05078e02) |
 | **Related Benchmarks** | [AuthGateBench](authgatebench.en.md) · [ATBench](atbench.en.md) · [AS1Bench](as1bench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

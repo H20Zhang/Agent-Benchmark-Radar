@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-14` |
 | **Core Focus** | Full-campaign-lifecycle marketing workflow benchmark comprising 160 practitioner-authored tasks across 6 domains, 2,106 sanitized enterprise files (14 formats), and 3,352 binary criteria in offline Harbor containers, exposing a stark 99.4% delivery-gate vs. 0.1272–0.2257 commercial judgment gap across 13 frontier agent systems. |
 | **Evaluation Facets** | `Enterprise workflows and CRM` · `Workplace automation` · `Documents and corpora` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22656v3) · [💻 Code](https://github.com/Noumena-Marketing-AI/noumena-evaluation) · [📦 Data](https://huggingface.co/datasets/Noumena-AI/CMO-Bench) · [📊 Results JSON](../data/results/cmo-bench.json) · [📚 Citations: 0](https://openalex.org/W7252388807) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22656v3) · [💻 Code](https://github.com/Noumena-Marketing-AI/noumena-evaluation) · [📦 Data](https://huggingface.co/datasets/Noumena-AI/CMO-Bench) · [📊 Results JSON](../data/results/cmo-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/eb4c27c4ce87bcaf77f7215c1c68f3ce562bf638) |
 | **Related Benchmarks** | [FrontierCowork](frontiercowork.en.md) · [Context2Agent Bench](context2agent-bench.en.md) · [TheAgentCompany](theagentcompany.en.md) · [CoworkerBench](coworkerbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

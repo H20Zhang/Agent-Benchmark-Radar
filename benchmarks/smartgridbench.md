@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 面向智能电网电力变压器运维的 AssetOpsBench 扩展基准（36 项验证场景、IoT/FMSR/TSFM/WO 四工具域、2,420 条评判轨迹），将 MCP 协议传输开销与编排架构（Agent-as-Tool vs Plan-Execute/验证/Self-Ask）正交解耦并评测四级失效缓解阶梯。 |
 | **评测维度** | `MCP 与多工具编排` · `企业业务流与 CRM` · `职场办公自动化` · `多步 API 组合编程` · `数据库与表格` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00963v1) · [💻 代码](https://github.com/HPML6998-S26-Team13/hpml-assetopsbench-smart-grid-mcp) · [📦 数据](https://huggingface.co/datasets/garn-garn/smartgridbench-review-artifact) · [📊 结构化结果 JSON](../data/results/smartgridbench.json) · [📚 引用 0](https://openalex.org/W7242250674) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00963v1) · [💻 代码](https://github.com/HPML6998-S26-Team13/hpml-assetopsbench-smart-grid-mcp) · [📦 数据](https://huggingface.co/datasets/garn-garn/smartgridbench-review-artifact) · [📊 结构化结果 JSON](../data/results/smartgridbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/0cd732e2364d7be10f0208c89bde9860b7fce183) |
 | **相关评测** | [MS-Eval](ms-eval.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [Context2Agent Bench](context2agent-bench.md) · [EnterpriseSim](enterprisesim.md) |
 <!-- BENCHMARK-CARD:END -->
 

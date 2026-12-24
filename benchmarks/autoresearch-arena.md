@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-07` |
 | **核心考察** | 以 5 项从头主导计算科研任务、7 套原生工作流科研框架与 4 款骨干（140 组条件、125 组有效）构建证据链式评估接口，并列测度终态成绩、归一化轨迹、六维过程闭合与双裁判/日志敏感度审计。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `ML Engineering` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10395v1) · [💻 代码](https://github.com/agentos-openlab/researchclaweval-arena) · [🏆 榜单](https://agentos-openlab.github.io/autoresearch-arena/) · [📊 结构化结果 JSON](../data/results/autoresearch-arena.json) · [📚 引用 0](https://openalex.org/W7248818134) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.10395v1) · [💻 代码](https://github.com/agentos-openlab/researchclaweval-arena) · [🏆 榜单](https://agentos-openlab.github.io/autoresearch-arena/) · [📊 结构化结果 JSON](../data/results/autoresearch-arena.json) · [📚 引用 0](https://www.semanticscholar.org/paper/18bc2bd596ae0c5c8947b1c218d547868668fc61) |
 | **相关评测** | [RSI-Exam 1.0](rsi-exam.md) · [DA-Code](da-code.md) · [DeltaScience](deltascience.md) · [RSI4S-Bench](rsi4s-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

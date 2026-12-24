@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Six-suite ultra-long-horizon executable benchmark (6–35M new tokens per run) evaluating online cross-task continual learning with policy changes and cross-attempt self-improvement across nine frontier and open-weight models. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10884v1) · [📊 Results JSON](../data/results/dejavubench.json) · [📚 Citations: 0](https://openalex.org/W7248813617) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10884v1) · [📊 Results JSON](../data/results/dejavubench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4bb8ca73bcf34781f314427fe1026d9748c47345) |
 | **Related Benchmarks** | [StaleWorld](staleworld.en.md) · [CompAct-Bench](compact-bench.en.md) · [MemoryDojo](memorydojo.en.md) · [AstroMemBench](astromembench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

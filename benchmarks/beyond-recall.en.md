@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-11` |
 | **Core Focus** | Fine-grained multimodal long-term agent memory benchmark spanning 1,865 images, 85 multi-page PDFs, and 314 videos across 1,163 trajectories, 23,775 timestamped sessions, and 1,269 QA pairs over 11 retrieval, reasoning, and management tasks. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `Multimodal memory` · `Lifecycle integrity` · `Conversation and long histories` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18117v1) · [💻 Code](https://github.com/Moritze-Chenyu/BeyondRecall) · [📦 Data](https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall) · [🌐 Project](https://beyond-recall.github.io/) · [📊 Results JSON](../data/results/beyond-recall.json) · [📚 Citations: 0](https://openalex.org/W7251523624) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18117v1) · [💻 Code](https://github.com/Moritze-Chenyu/BeyondRecall) · [📦 Data](https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall) · [🌐 Project](https://beyond-recall.github.io/) · [📊 Results JSON](../data/results/beyond-recall.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/0e6287190e15a2a18d1f213770f385fcea38ea6c) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [WorldMemArena](worldmemarena.en.md) · [OmniMemBench](omnimembench.en.md) · [LifeTrail](lifetrail.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

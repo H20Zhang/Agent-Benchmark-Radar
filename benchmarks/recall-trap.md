@@ -15,7 +15,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-08-10` |
 | **核心考察** | 在固定检索槽位的代码检索协议下，审计更高文件召回率是否反而降低下游修复成功率。 |
 | **评测维度** | `相关性与召回` · `轨迹诊断` · `代码与研究仓库` · `检索质量` · `执行成功` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14838) · [📦 数据](https://doi.org/10.5281/zenodo.21879550) · [📊 结构化结果 JSON](../data/results/recall-trap.json) · [📚 引用 0](https://openalex.org/W7203691257) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2608.14838) · [📦 数据](https://doi.org/10.5281/zenodo.21879550) · [📊 结构化结果 JSON](../data/results/recall-trap.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c52dfaa3162a810616024f6fa153c5bd3de28d0d) |
 | **相关评测** | [MC-Search](mc-search.md) · [BrowseComp-Plus_CM](browsecomp-plus-cm.md) · [ClaimProbe](claimprobe.md) · [AgenticRAGTracer](agenticragtracer.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-28` |
 | **核心考察** | 在统一 OpenCode + 27 个通用 MCP 工具环境下，通过 191 项长程多模态任务（148 常规 + 43 策略）与 11,846 节点人工证据图，同步评测 27 款前沿模型的最终正确率与有效交互率（EIR）、步数及 Token 组织效率。 |
 | **评测维度** | `MCP 与多工具编排` · `职场办公自动化` · `多步 API 组合编程` · `文档与语料库` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38972v1) · [💻 代码](https://github.com/SeerRay-Lab/TAE-Bench) · [📦 数据](https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench) · [🌐 项目](https://huggingface.co/spaces/SeerRay-Lab/TAE-Bench) · [🏆 榜单](https://seerray-lab.github.io/TAE-Bench/) · [📊 结构化结果 JSON](../data/results/tae-bench.json) · [📚 引用 0](https://openalex.org/W7241941237) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38972v1) · [💻 代码](https://github.com/SeerRay-Lab/TAE-Bench) · [📦 数据](https://huggingface.co/datasets/SeerRay-Lab/TAE-Bench) · [🌐 项目](https://huggingface.co/spaces/SeerRay-Lab/TAE-Bench) · [🏆 榜单](https://seerray-lab.github.io/TAE-Bench/) · [📊 结构化结果 JSON](../data/results/tae-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/34707f942aad53c6f0e85e138da68f2ca0bc7044) |
 | **相关评测** | [MCP-Bench](mcp-bench.md) · [MS-Eval](ms-eval.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [MCP-Universe](mcp-universe.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-14` |
 | **核心考察** | IBM Research 推出的可持续刷新 GPU 内核优化基准，从 10 个生产库 55,210 条已合并 PR 自动抽取 160 项 CUDA/Triton/CuTe 任务（中位金标加速 1.77×）；H100 带 NCU 工具评测下最强 Claude Opus 5 正确率 92% 但追平金标通过率仅 58%，且 A100 与 H100 出现跨卡排名反转。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.21630v1) · [💻 代码](https://github.com/IBM/swe-kernel-bench) · [📊 结构化结果 JSON](../data/results/swe-kernel-bench.json) · [📚 引用 0](https://openalex.org/W7252465149) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.21630v1) · [💻 代码](https://github.com/IBM/swe-kernel-bench) · [📊 结构化结果 JSON](../data/results/swe-kernel-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/78c52be6162538da5e9c6f2c7deb2e9fc8020af4) |
 | **相关评测** | [Search-Engine Bench](search-engine-bench.md) · [SpaghettiCodeBench](spaghetticodebench.md) · [Spec2Repo](spec2repo.md) · [TwinEnv-Bench](twinenv-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-23` |
 | **核心考察** | 覆盖 darktable、RawTherapee、GIMP、Inkscape、Blender 五款专业编辑软件的 500 项效果幅度判断基准（另含 160 项真实 PlayRaw 编辑），以原生重渲染 CIEDE2000/closeness 无裁判指标将 L1 纯操作（99%–100%）与 L2/L3 效果判断（GUI 最高 32.7%/17.8%，程序最高 19.0%/13.4%）彻底解耦。 |
 | **评测维度** | `桌面操作系统操控` · `环境状态核验` · `长程多步界面规划` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.31590v1) · [💻 代码](https://github.com/uservan/GoldiBench) · [📦 数据](https://huggingface.co/datasets/VanWang/GoldiBench) · [🌐 项目](https://uservan.github.io/GoldiBench) · [📊 结构化结果 JSON](../data/results/goldibench.json) · [📚 引用 0](https://openalex.org/W7239846798) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.31590v1) · [💻 代码](https://github.com/uservan/GoldiBench) · [📦 数据](https://huggingface.co/datasets/VanWang/GoldiBench) · [🌐 项目](https://uservan.github.io/GoldiBench) · [📊 结构化结果 JSON](../data/results/goldibench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f67f239bebadaa22c60c980c419e27d1e9ab5e21) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [MacAgentBench](macagentbench.md) · [OSWorld-Science](osworld-science.md) · [OSWorld](osworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

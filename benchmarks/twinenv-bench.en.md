@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-17` |
 | **Core Focus** | Counterfactual twin-container benchmark of 93 Balanced-3 scripting, systems, and data-engineering tasks across 5 OS layers (E1–E5, 31 mechanisms) contrasting interactive-exposed vs deployment-latent shifts; across 9 frontier models (5,022 trajectories), 99.0% greenhouse Base@1 collapses to 48.3% Target@1 and 33.6% strict Pass³. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Terminal and DevOps` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28863v1) · [💻 Code](https://github.com/TraceLite-AI/TwinEnv-Bench) · [📦 Data](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [🏆 Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [📊 Results JSON](../data/results/twinenv-bench.json) · [📚 Citations: 0](https://openalex.org/W7252847781) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28863v1) · [💻 Code](https://github.com/TraceLite-AI/TwinEnv-Bench) · [📦 Data](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [🏆 Leaderboard](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [📊 Results JSON](../data/results/twinenv-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b4cf27f84b615f77d2b5285b73ad425d7554e514) |
 | **Related Benchmarks** | [KernelQuest](kernelquest.en.md) · [Search-Engine Bench](search-engine-bench.en.md) · [SREGym](sregym.en.md) · [Terminal-Bench 2.1](terminal-bench-2-1.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

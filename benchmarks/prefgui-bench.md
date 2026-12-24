@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-12` |
 | **核心考察** | 离线移动 GUI 偏好条件选择性信息利用基准（661 角色、1,144 条真机 Android 跨应用轨迹与 1,881 道人工核验任务），以原子事实级精确率/召回率解耦“往哪打字”与“打什么内容”，7 款模型键入准确率超 95% 但精确率最高仅 49.9%、召回率 18.8%。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `多模态与 GUI` · `多源与异构数据` · `离线执行轨迹` · `回答质量` · `执行成功` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20095v1) · [📊 结构化结果 JSON](../data/results/prefgui-bench.json) · [📚 引用 0](https://openalex.org/W7252308108) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20095v1) · [📊 结构化结果 JSON](../data/results/prefgui-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/cc504066137249404f37d8be30291d1fc387044a) |
 | **相关评测** | [ProSeek-Bench](proseek-bench.md) · [MobileWorld-Safety](mobileworld-safety.md) · [MobileWorldSafety](mobileworldsafety.md) · [OS-Omni](os-omni.md) |
 <!-- BENCHMARK-CARD:END -->
 

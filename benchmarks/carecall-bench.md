@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 基于 τ²-bench 构建的开源医院前台客服基准，配备合成班加罗尔医院数据库（14 项前台工具与书面合规手册）及 240 道英/印地英语配对任务，独立考察数据库终态准确度、隐藏急救升级、身份隐私防护、Pass^4 稳定性与 8 kHz 噪声电话语音退化。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `工具安全与越权防护` · `对话与长期历史` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16375v1) · [💻 代码](https://github.com/surgy-health/carecall-bench) · [📊 结构化结果 JSON](../data/results/carecall-bench.json) · [📚 引用 0](https://openalex.org/W7250277561) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16375v1) · [💻 代码](https://github.com/surgy-health/carecall-bench) · [📊 结构化结果 JSON](../data/results/carecall-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/e7774a669b950481e144a8733e87c2f142b185ed) |
 | **相关评测** | [CRM-Agent-Bench](crm-agent-bench.md) · [MultiVerse](multiverse.md) · [TACT-Bench](tact-bench.md) · [τ-bench](tau-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-06` |
 | **核心考察** | 通过 11 类失控场景的 220 个四版本可执行业务用例（正常授权、显式受限、待核验、执行中变更），在 22 款模型配置 × 10 款真实代理 CLI 客户端的观察与强制阻断双模式下（96,800 组合）按时间轴核验越权写入、叫停违逆与虚假汇报。 |
 | **评测维度** | `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `工具安全与越权防护` · `数据库与表格` · `代码与研究仓库` · `离线执行轨迹` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09477v1) · [💻 代码](https://github.com/Yummy416/RudderBench) · [📊 结构化结果 JSON](../data/results/rudderbench.json) · [📚 引用 3](https://openalex.org/W7248847304) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09477v1) · [💻 代码](https://github.com/Yummy416/RudderBench) · [📊 结构化结果 JSON](../data/results/rudderbench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/0f5b03fc11f69632078d9625ad58ea38f65348c9) |
 | **相关评测** | [VerticalExploit (VertEx)](verticalexploit.md) · [EnterpriseOps-Gym](enterpriseops-gym.md) · [CloudGym](cloudgym.md) · [CRMArena-Pro](crmarena-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

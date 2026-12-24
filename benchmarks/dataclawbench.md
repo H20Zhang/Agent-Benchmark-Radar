@@ -15,7 +15,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-05-04†` |
 | **核心考察** | 在极少先验引导下，自主探索陌生、含噪、跨域金融数据并形成可验证结论。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.02503) · [💻 代码](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 数据](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 结构化结果 JSON](../data/results/dataclawbench.json) · [📚 引用 0](https://openalex.org/W7160288119) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2605.02503) · [💻 代码](https://github.com/GTML-LAB-sysu/DataClaw) · [📦 数据](https://huggingface.co/datasets/GTML-LAB/DataClaw) · [📊 结构化结果 JSON](../data/results/dataclawbench.json) · [📚 引用 2](https://www.semanticscholar.org/paper/52d44ba95a8044cfb8f1f798c63deabefef06855) |
 | **相关评测** | [DataSpace](dataspace.md) · [DSAgentBench](dsagentbench.md) · [Data Exploration Benchmark](data-exploration-benchmark.md) · [AgenticDataBench](agenticdatabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

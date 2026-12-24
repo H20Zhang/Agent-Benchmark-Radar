@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-09-30` |
 | **核心考察** | 基于真实 AWS 共享多租户云账户构建的 102 例云基础设施运维基准（覆盖 19 项 AWS 服务、65 类资源、OPA Rego 语义神谕与 MCP 人工咨询工具），揭示前沿代理单租户控制通过率达 96%–97% 而在共享云咨询条件下骤降至 18.6%–34.3%。 |
 | **评测维度** | `MCP 与多工具编排` · `业务规则与合规执行` · `企业业务流与 CRM` · `职场办公自动化` · `工具安全与越权防护` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19067v1) · [💻 代码](https://github.com/Lmh-java/CloudGym) · [📊 结构化结果 JSON](../data/results/cloudgym.json) · [📚 引用 0](https://openalex.org/W7252307490) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19067v1) · [💻 代码](https://github.com/Lmh-java/CloudGym) · [📊 结构化结果 JSON](../data/results/cloudgym.json) · [📚 引用 0](https://www.semanticscholar.org/paper/21f1c1e8020f2be53bd94fbee46051498fce3dc6) |
 | **相关评测** | [EnterpriseOps-Gym](enterpriseops-gym.md) · [EnterpriseSim](enterprisesim.md) · [VerticalExploit (VertEx)](verticalexploit.md) · [EconSecBench](econsecbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

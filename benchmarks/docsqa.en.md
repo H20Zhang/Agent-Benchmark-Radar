@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-15` |
 | **Core Focus** | Links 467 real GitHub Discussions developer-support questions to 4,860 frozen documentation pages across four software products, 601 page labels, and 1,926 weighted answer requirements to decouple page recovery, answer coverage, runtime token cost, and doc sufficiency. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Documents and corpora` · `Code and research workspaces` · `Answer quality` · `Retrieval quality` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23599v1) · [💻 Code](https://github.com/PowderXu/DocsQA) · [📦 Data](https://github.com/PowderXu/docsqa-data) · [📊 Results JSON](../data/results/docsqa.json) · [📚 Citations: 0](https://openalex.org/W7252495999) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23599v1) · [💻 Code](https://github.com/PowderXu/DocsQA) · [📦 Data](https://github.com/PowderXu/docsqa-data) · [📊 Results JSON](../data/results/docsqa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/5328ca59563bcb698e9b86017e8673830d855929) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [UniCoRn](unicorn.en.md) · [Bright-Pro](bright-pro.en.md) · [Agent Retrieval Bench](agent-retrieval-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

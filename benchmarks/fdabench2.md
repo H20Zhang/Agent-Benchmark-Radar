@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 跨 15 个企业级数据空间（450 张表、13.6k 文档、68 GB）与 742 条持续工作负载查询的数据智能体空间学习基准，覆盖过程复用、领域知识积累与规则变更前后双边校验。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `业务语义与交付` · `文档与语料库` · `数据库与表格` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16865v1) · [💻 代码](https://github.com/fdabench/FDABench2) · [📊 结构化结果 JSON](../data/results/fdabench2.json) · [📚 引用 0](https://openalex.org/W7250380876) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16865v1) · [💻 代码](https://github.com/fdabench/FDABench2) · [📊 结构化结果 JSON](../data/results/fdabench2.json) · [📚 引用 1](https://www.semanticscholar.org/paper/d67f472c709f9257636ec12d6114775c8830bd3e) |
 | **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) · [matplotgym](matplotgym.md) · [KramaBench](kramabench.md) |
 <!-- BENCHMARK-CARD:END -->
 

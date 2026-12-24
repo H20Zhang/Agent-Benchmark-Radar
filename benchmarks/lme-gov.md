@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-13` |
 | **核心考察** | 基于 LongMemEval 扩展的 6,500 场景持久记忆治理基准与五轴评测协议（SSGM），分离结构化可信字段与 Raw LME-Gov 原始文本归纳（1,500 目标写入），揭示上游键与来源恢复是治理安全的核心脆弱点。 |
 | **评测维度** | `状态更新` · `权限与治理` · `生命周期完整性` · `对话与长期历史` · `回答质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20681v1) · [💻 代码](https://github.com/lamchingkwun/ssgm) · [📊 结构化结果 JSON](../data/results/lme-gov.json) · [📚 引用 0](https://openalex.org/W7252388096) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20681v1) · [💻 代码](https://github.com/lamchingkwun/ssgm) · [📊 结构化结果 JSON](../data/results/lme-gov.json) · [📚 引用 0](https://www.semanticscholar.org/paper/f2c43b88ac18625f7c74d49e2cab0cd31f18ef9a) |
 | **相关评测** | [HEAMS](heams.md) · [CoMem](comem.md) · [MemCtrl](memctrl.md) · [Beyond Recall](beyond-recall.md) |
 <!-- BENCHMARK-CARD:END -->
 

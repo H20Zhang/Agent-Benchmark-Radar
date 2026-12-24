@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Evaluates from-scratch repository generation across 150 multi-component tasks in 5 languages (Python, TypeScript, Rust, Java, Go) from EARS behavioral specifications alone, graded exclusively through declared public interfaces via 16,597 hidden tests grouped into 1,962 capabilities (FCR). |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Multi-language engineering` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13254v2) · [📊 Results JSON](../data/results/spec2repo.json) · [📚 Citations: 0](https://openalex.org/W7249997495) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13254v2) · [📊 Results JSON](../data/results/spec2repo.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4124ce2c4e62555e1b507d9140f084213e97b1c6) |
 | **Related Benchmarks** | [SpaghettiCodeBench](spaghetticodebench.en.md) · [SWE-OpenHarmony](swe-openharmony.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) · [NL2FullStack](nl2fullstack.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

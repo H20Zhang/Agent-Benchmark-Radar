@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-11` |
 | **核心考察** | 跨 90 个真实多语言开源项目（9 语言、70 类 CWE、最高 644k 行）构造 178 项盲审任务与 501 个新合成漏洞的可控仓库级漏洞发现与差分 PoV 验证基准；最强 Claude Opus 5.5 验证召回率 61.7%（Web 套件仅 37.2%），揭示大仓阅读量停滞与过早满足等结构瓶颈。 |
 | **评测维度** | `仓库级工程与特性` · `调试与缺陷修复` · `多语言代码工程` · `测试生成与验证` · `代码与研究仓库` · `检索质量` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18102v1) · [💻 代码](https://github.com/cyberplayground-bench/cyberplayground) · [📊 结构化结果 JSON](../data/results/cyberplayground.json) · [📚 引用 0](https://openalex.org/W7251523883) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18102v1) · [💻 代码](https://github.com/cyberplayground-bench/cyberplayground) · [📊 结构化结果 JSON](../data/results/cyberplayground.json) · [📚 引用 0](https://www.semanticscholar.org/paper/ff6513a42d6bbaae3fea4fac4af0c69ab97e05bf) |
 | **相关评测** | [MedSWE-Bench](medswe-bench.md) · [GameSWE](gameswe.md) · [GoodCodeBench](goodcodebench.md) · [PatchBench](patchbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

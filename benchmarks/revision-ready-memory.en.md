@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Evaluates whether compressed reasoning memory supports premise revision and preserves executable rule identity (200-item 4-domain compression suite, 100-item length-matched note ablation, and 400-item hidden-probe identity audit). |
 | **Evaluation Facets** | `State update` · `Structured memory` · `Lifecycle integrity` · `Conversation and long histories` · `Offline execution traces` · `Answer quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16362v1) · [💻 Code](https://github.com/Dongwu259/revision-ready-memory) · [📊 Results JSON](../data/results/revision-ready-memory.json) · [📚 Citations: 1](https://openalex.org/W7250277352) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16362v1) · [💻 Code](https://github.com/Dongwu259/revision-ready-memory) · [📊 Results JSON](../data/results/revision-ready-memory.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/06a58cb5785163c8ba025947c8f1d17054da1d7c) |
 | **Related Benchmarks** | [CoMem](comem.en.md) · [DRM-Bench](drm-bench.en.md) · [HEAMS](heams.en.md) · [DejaVuBench](dejavubench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

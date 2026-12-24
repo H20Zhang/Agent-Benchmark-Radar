@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-03` |
 | **核心考察** | 面向真实外卖订单历史（DHRD）的五维语义轴约束消费记忆基准生成与评测管线，通过 Vendi 多样性与 Stanza 确定性校验抑制出题坍缩，在 1,931 道可答题与 225 道拒答题上直接对比 Raw events、SQL、Letta 与 Mem0。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `用户状态与个性化` · `数据库与表格` · `离线执行轨迹` · `回答质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04967v1) · [📊 结构化结果 JSON](../data/results/pantrybenchgen.json) · [📚 引用 0](https://openalex.org/W7242542831) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.04967v1) · [📊 结构化结果 JSON](../data/results/pantrybenchgen.json) · [📚 引用 0](https://www.semanticscholar.org/paper/86baee56a1434d4db1031283aa169ab2c0cfb3d7) |
 | **相关评测** | [HEAMS](heams.md) · [EchoMem](echomem.md) · [LifeTrail](lifetrail.md) · [DC-Bench](dc-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

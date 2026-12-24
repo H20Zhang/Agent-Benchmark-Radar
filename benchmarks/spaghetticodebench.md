@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-13` |
 | **核心考察** | 将 41 轮从零构建仓库（30 个任务族、Python/C/Go/Bash、1,230 构建轮）与独立维护者 20 轮预算下完成 150 项未来维护任务解耦的可维护性基准；10 款构建模型 Future Pass@20 仅 50.3%–74.7%（显著低于干净参考 ref41 的 93.3%），且伴随 1.09×–1.95× 词元税。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25624v1) · [💻 代码](https://github.com/COOLPKU/SpaghettiCodeBench) · [📊 结构化结果 JSON](../data/results/spaghetticodebench.json) · [📚 引用 0](https://openalex.org/W7252633005) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25624v1) · [💻 代码](https://github.com/COOLPKU/SpaghettiCodeBench) · [📊 结构化结果 JSON](../data/results/spaghetticodebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d2c84fc5cdc937760e105dfff74bc83ea148fca6) |
 | **相关评测** | [Spec2Repo](spec2repo.md) · [NL2Repo-Pro](nl2repo-pro.md) · [E2E-SWE](e2e-swe.md) · [Search-Engine Bench](search-engine-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

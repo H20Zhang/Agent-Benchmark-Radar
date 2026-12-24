@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-12-17` |
 | **核心考察** | 覆盖 5 层操作系统环境（E1–E5、31 种机制）共 93 项 Balanced-3 脚本/系统/数据工程任务的反事实孪生容器基准，区分交互暴露型与部署潜伏型偏移；9 款前沿模型（5,022 轨迹）在默认无提示 P0 下由 99.0% 基线通过率崩塌至 48.3% 目标通过率与 33.6% 严格三轮全过。 |
 | **评测维度** | `代码生成与算法` · `终端与系统运维` · `调试与缺陷修复` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.28863v1) · [💻 代码](https://github.com/TraceLite-AI/TwinEnv-Bench) · [📦 数据](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [🏆 榜单](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [📊 结构化结果 JSON](../data/results/twinenv-bench.json) · [📚 引用 0](https://openalex.org/W7252847781) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.28863v1) · [💻 代码](https://github.com/TraceLite-AI/TwinEnv-Bench) · [📦 数据](https://huggingface.co/datasets/TraceLite-AI/TwinEnv-Bench) · [🏆 榜单](https://huggingface.co/spaces/TraceLite-AI/TwinEnv-Bench) · [📊 结构化结果 JSON](../data/results/twinenv-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b4cf27f84b615f77d2b5285b73ad425d7554e514) |
 | **相关评测** | [KernelQuest](kernelquest.md) · [Search-Engine Bench](search-engine-bench.md) · [SREGym](sregym.md) · [Terminal-Bench 2.1](terminal-bench-2-1.md) |
 <!-- BENCHMARK-CARD:END -->
 

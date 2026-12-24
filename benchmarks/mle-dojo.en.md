@@ -15,7 +15,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-05-12` |
 | **Core Focus** | Provides Gym-style ML-engineering environments with iterative code execution, score feedback, and train/evaluation task splits. |
 | **Evaluation Facets** | `ML engineering` · `Conversation and long histories` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 Results JSON](../data/results/mle-dojo.json) · [📚 Citations: 43](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2505.07782) · [💻 Code](https://github.com/MLE-Dojo/MLE-Dojo) · [📊 Results JSON](../data/results/mle-dojo.json) · [📚 Citations: 44](https://www.semanticscholar.org/paper/13b3a820b0d8cf00d20ce647761e736db5c9876c) |
 | **Related Benchmarks** | [FantasticML](fantasticml.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [Lab-Games](lab-games.en.md) · [RSI-Exam 1.0](rsi-exam.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

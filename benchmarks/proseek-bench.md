@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 面向移动主动代理的在线需求承诺基准（373 个可回放回合、24 款 MobileWorld 应用与 15 套持久化手机世界），以嵌套 Need–Time–Evidence 审计分离需求猜中与先查后提，13 款模型最强仅 42.6% Evidence F1（Need F1 61.0%）。 |
 | **评测维度** | `移动端 GUI 操控` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `多模态与 GUI` · `多源与异构数据` · `离线执行轨迹` · `回答质量` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26541v1) · [💻 代码](https://github.com/DarlingYin/ProSeek-Bench) · [🌐 项目](https://darlingyin.github.io/Proseek-Bench/) · [📊 结构化结果 JSON](../data/results/proseek-bench.json) · [📚 引用 0](https://openalex.org/W7252734112) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26541v1) · [💻 代码](https://github.com/DarlingYin/ProSeek-Bench) · [🌐 项目](https://darlingyin.github.io/Proseek-Bench/) · [📊 结构化结果 JSON](../data/results/proseek-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d33cf72b973a76a35c53796d34dfd3a1a73c890f) |
 | **相关评测** | [PhoneBench](phonebench.md) · [DuplexGUI](duplexgui.md) · [OSWorld 2.0](osworld-2.md) · [DeepWork](deepwork.md) |
 <!-- BENCHMARK-CARD:END -->
 

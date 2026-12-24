@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 面向无预言视觉 GUI 遍历测试的基准（20 款真实开源与商用仿写 Web 应用、95 项从 3,595 条真实提交提炼并经差异回放与双人复核验证的缺陷），揭示纯截图代理在受控脚手架下召回率仅 6.3%–42.1%（Claude Code Opus 5.5 达 72.6% / F1 43.7%），远距跨页症状成核心短板。 |
 | **评测维度** | `网页交互执行` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35635v1) · [📊 结构化结果 JSON](../data/results/guitar-bench.json) · [📚 引用 0](https://openalex.org/W7241577159) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.35635v1) · [📊 结构化结果 JSON](../data/results/guitar-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/46db780e360390ef115ca2bfac4a39c282b1f25c) |
 | **相关评测** | [DuplexGUI](duplexgui.md) · [OSWorld 2.0](osworld-2.md) · [DeepWork](deepwork.md) · [EgoUseBench](egousebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

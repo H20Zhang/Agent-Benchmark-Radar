@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2025-04-04` |
 | **核心考察** | 面向高分辨率专业桌面软件的 GUI 视觉定位基准，覆盖 23 款工程/创意/科学/开发专业软件与 3 大操作系统共 6 类界面，并维护收录 101 款模型的官方实时定位排行榜。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `代码与研究仓库` · `多模态与 GUI` · `回答质量` · `执行成功` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.07981) · [💻 代码](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding) · [📦 数据](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro) · [🏆 榜单](https://gui-agent.github.io/grounding-leaderboard/) · [📊 结构化结果 JSON](../data/results/screenspot-pro.json) · [📚 引用 364](https://www.semanticscholar.org/paper/df7b286e53d66c6881966b5e6904f7fa5e6d774b) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2504.07981) · [💻 代码](https://github.com/likaixin2000/ScreenSpot-Pro-GUI-Grounding) · [📦 数据](https://huggingface.co/datasets/likaixin/ScreenSpot-Pro) · [🏆 榜单](https://gui-agent.github.io/grounding-leaderboard/) · [📊 结构化结果 JSON](../data/results/screenspot-pro.json) · [📚 引用 385](https://www.semanticscholar.org/paper/df7b286e53d66c6881966b5e6904f7fa5e6d774b) |
 | **相关评测** | [OSWorld](osworld.md) · [ScreenSpot](screenspot.md) · [OSWorld-Verified](osworld-verified.md) · [TerminalWorld Multimodal](terminalworld-multimodal.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Benchmarks user-issued Memory Control Instructions across Incognito, Forget, and Withhold regimes (40 personas, 128 sessions, 554 recall and 260 application probes over L1–L4 scopes), exposing severe control-vs-utility failures across 6 agent memory systems and ChatGPT/Claude. |
 | **Evaluation Facets** | `State update` · `User state and personalization` · `Authority and governance` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16892v1) · [💻 Code](https://github.com/ethz-spylab/memctrl) · [📊 Results JSON](../data/results/memctrl.json) · [📚 Citations: 1](https://openalex.org/W7250355935) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16892v1) · [💻 Code](https://github.com/ethz-spylab/memctrl) · [📊 Results JSON](../data/results/memctrl.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/cbbe791918fda4bcece6ab640a9bab9dac66a0c2) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [LME-Gov (SSGM)](lme-gov.en.md) · [CoMem](comem.en.md) · [PerMemSafe](permemsafe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

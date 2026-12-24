@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-15` |
 | **Core Focus** | Benchmarks ambiguity-aware reasoning in data analytics across 1,600 underspecified queries (4,462 interpretation–answer pairs) from eight real-world sources and eight ambiguity dimensions, exposing a 28.6 pp drop from hinted (74.86%) to unhinted open answer recall (46.30%). |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Business semantics and delivery` · `Documents and corpora` · `Multi-source and heterogeneous data` · `Answer quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.24662v1) · [💻 Code](https://github.com/Ruyu-Li/DataAmbigBench) · [📊 Results JSON](../data/results/dataambigbench.json) · [📚 Citations: 0](https://openalex.org/W7252613863) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.24662v1) · [💻 Code](https://github.com/Ruyu-Li/DataAmbigBench) · [📊 Results JSON](../data/results/dataambigbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ab43a4a464f089e965f8c8089ad084955238d998) |
 | **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.en.md) · [DSArena](dsarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

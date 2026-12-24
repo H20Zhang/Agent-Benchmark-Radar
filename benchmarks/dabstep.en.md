@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2025-06-30†` |
 | **Core Focus** | Evaluates realistic multi-step financial-data analysis that combines code-based processing with contextual reasoning over transaction data and heterogeneous documentation. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Documents and corpora` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Leaderboard](https://huggingface.co/spaces/adyen/DABstep) · [📊 Results JSON](../data/results/dabstep.json) · [📚 Citations: 79](https://openalex.org/W4416519583) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.23719) · [📦 Data](https://huggingface.co/datasets/adyen/DABstep) · [🏆 Leaderboard](https://huggingface.co/spaces/adyen/DABstep) · [📊 Results JSON](../data/results/dabstep.json) · [📚 Citations: 66](https://www.semanticscholar.org/paper/7706de6db48c21e19895fb2907359aeb2c450476) |
 | **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [Spider 2.0](spider-2.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [DataSciBench](datascibench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

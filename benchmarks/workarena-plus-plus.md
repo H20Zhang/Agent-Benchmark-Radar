@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · ↗ 过渡 (Transition) · `2024-07-07` |
 | **核心考察** | 将 WorkArena 原子操作组合为 682 项多步企业知识工作流（分显式目标 L2 与隐式规程查阅 L3），系统评测规划、数值逻辑推理、跨页记忆与不可行任务识别。 |
 | **评测维度** | `网页交互执行` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `执行成功` · `轨迹质量` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.05291) · [💻 代码](https://github.com/ServiceNow/WorkArena) · [🌐 项目](https://servicenow.github.io/WorkArena/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/workarena-plus-plus.json) · [📚 引用 139](https://www.semanticscholar.org/paper/be57ec6664b5600810c534f7cc50a9325e9d4f3f) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2407.05291) · [💻 代码](https://github.com/ServiceNow/WorkArena) · [🌐 项目](https://servicenow.github.io/WorkArena/) · [🏆 榜单](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 结构化结果 JSON](../data/results/workarena-plus-plus.json) · [📚 引用 148](https://www.semanticscholar.org/paper/be57ec6664b5600810c534f7cc50a9325e9d4f3f) |
 | **相关评测** | [DeepWork](deepwork.md) · [OS-Omni](os-omni.md) · [OSWorld 2.0](osworld-2.md) · [OS-Marathon](os-marathon.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-30` |
 | **Core Focus** | Evaluates cross-episode tool-using agent memory under silent database/API drift across 787 executable AppWorld tasks and 3,608 worlds with paired stable/drift arms, per-task causal DiD, and irreversible wrong-target action safety. |
 | **Evaluation Facets** | `State update` · `Memory-driven action` · `Lifecycle integrity` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.40585v1) · [📊 Results JSON](../data/results/staleworld.json) · [📚 Citations: 2](https://openalex.org/W7241978647) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.40585v1) · [📊 Results JSON](../data/results/staleworld.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/5d88eabbda312eda7843d0626051ed0e9a1176e6) |
 | **Related Benchmarks** | [DejaVuBench](dejavubench.en.md) · [EAL-Bench](eal-bench.en.md) · [MemoryDojo](memorydojo.en.md) · [CompAct-Bench](compact-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

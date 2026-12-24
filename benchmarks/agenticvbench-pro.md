@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-09` |
 | **核心考察** | 面向真实商业后期制作的桌面计算机操控基准，涵盖 CapCut、DaVinci Resolve、Premiere Pro 与 Kdenlive 中 53 项实拍与品牌交付任务（GUI+CLI），以客户发布成片锚定评分（与 7 位职业剪辑师盲评 Spearman ρ = 0.97），暴露前沿代理“能达规格却缺剪辑工艺”的核心短板。 |
 | **评测维度** | `桌面操作系统操控` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `代码与研究仓库` · `多模态与 GUI` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.14340v1) · [🏆 榜单](https://agenticvbench.com) · [📊 结构化结果 JSON](../data/results/agenticvbench-pro.json) · [📚 引用 0](https://openalex.org/W7250142136) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.14340v1) · [🏆 榜单](https://agenticvbench.com) · [📊 结构化结果 JSON](../data/results/agenticvbench-pro.json) · [📚 引用 0](https://www.semanticscholar.org/paper/33d691a72908ae4e8c5ccd2b24775d358f79a114) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [ShellOrScreen](shellorscreen.md) · [MacAgentBench](macagentbench.md) · [WindowsWorld](windowsworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

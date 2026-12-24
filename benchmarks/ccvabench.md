@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-09` |
 | **核心考察** | 基于 31 套电信客服有向图标准作业程序（SOP）构建 124 题人工核验中英双语任务（Single-SOP 与 Cross-SOP 均衡），以确定性工具轨迹检查与 LLM 子目标裁判联合评测虚拟客服的任务完成度与流程合规性。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `多轮用户协同交互` · `职场办公自动化` · `对话与长期历史` · `文档与语料库` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.15236v1) · [💻 代码](https://anonymous.4open.science/r/CCVA-70CF/) · [📊 结构化结果 JSON](../data/results/ccvabench.json) · [📚 引用 0](https://openalex.org/W7250251212) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.15236v1) · [💻 代码](https://anonymous.4open.science/r/CCVA-70CF/) · [📊 结构化结果 JSON](../data/results/ccvabench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/6a2b163357d37e61ccc17b14826dcea2d041fe1a) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [CoworkerBench](coworkerbench.md) · [CRM-Agent-Bench](crm-agent-bench.md) · [Cooperation Bench](cooperation-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Evaluates whether banking workflow agents accurately decide when a single proposed customer-account action requires human escalation (gate vs. bypass) across 558 regulation-grounded scenarios in 83 perturbation sets labeled by 104 deterministic executable rules. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Enterprise workflows and CRM` · `Tool safety and injection defense` · `Documents and corpora` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04538v1) · [📊 Results JSON](../data/results/bankgatebench.json) · [📚 Citations: 1](https://openalex.org/W7242542631) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04538v1) · [📊 Results JSON](../data/results/bankgatebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c940834d767a142117eba0b5fe9740fca7d22b62) |
 | **Related Benchmarks** | [CRMArena-Pro](crmarena-pro.en.md) · [EconSecBench](econsecbench.en.md) · [CRM-Agent-Bench](crm-agent-bench.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

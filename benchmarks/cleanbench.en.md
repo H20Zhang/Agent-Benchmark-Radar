@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-11` |
 | **Core Focus** | Large-scale benchmark of naturally occurring errors across 1,000 real-world BI relational and spreadsheet tables (364,804 cells, 1,409 human-verified errors, 0.39% prevalence), comparing 20+ constraint, commercial, LLM, and coding-agent cleaning methods. |
 | **Evaluation Facets** | `Data code generation` · `Data understanding and exploration` · `Data engineering and warehouses` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.17791v1) · [💻 Code](https://github.com/kckevinchen/cleanbenchfull) · [📊 Results JSON](../data/results/cleanbench.json) · [📚 Citations: 0](https://openalex.org/W7251523622) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.17791v1) · [💻 Code](https://github.com/kckevinchen/cleanbenchfull) · [📊 Results JSON](../data/results/cleanbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/25969ba68abe1c0f263e52fd90d7291e67cfe92b) |
 | **Related Benchmarks** | [CSVStorm](csvstorm.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [FDABench2](fdabench2.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

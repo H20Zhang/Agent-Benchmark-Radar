@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-12` |
 | **Core Focus** | Benchmarks large-scale relation evidence retrieval across 1,100 queries, 1.08M English Wikipedia paragraphs, and 2.24M human-validated pooled judgments, showing top retrievers plateau at 0.245 Precision@R and general MTEB/RTEB rankings fail to transfer. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Reliability and robustness` · `Documents and corpora` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19826v1) · [💻 Code](https://github.com/airbagdeer/Relever) · [📦 Data](https://huggingface.co/datasets/deer2222/RELEVER) · [📊 Results JSON](../data/results/relever.json) · [📚 Citations: 0](https://openalex.org/W7252307057) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19826v1) · [💻 Code](https://github.com/airbagdeer/Relever) · [📦 Data](https://huggingface.co/datasets/deer2222/RELEVER) · [📊 Results JSON](../data/results/relever.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/1bcd5a12d6062d586597cd463408fca781d2855c) |
 | **Related Benchmarks** | [EnterpriseRAG-Bench](enterpriserag-bench.en.md) · [SpreadRAG](spreadrag.en.md) · [MERRIN](merrin.en.md) · [T²-RAGBench](t2-ragbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

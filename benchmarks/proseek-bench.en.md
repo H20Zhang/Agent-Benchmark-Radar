@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Online proactive mobile need-commitment benchmark of 373 replayable episodes across 24 MobileWorld apps and 15 persistent user worlds with nested Need–Time–Evidence scoring, revealing a sharp gap between Need F1 (61.0%) and acquired-evidence Evidence F1 (42.6%) across 13 models. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Answer quality` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26541v1) · [💻 Code](https://github.com/DarlingYin/ProSeek-Bench) · [🌐 Project](https://darlingyin.github.io/Proseek-Bench/) · [📊 Results JSON](../data/results/proseek-bench.json) · [📚 Citations: 0](https://openalex.org/W7252734112) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26541v1) · [💻 Code](https://github.com/DarlingYin/ProSeek-Bench) · [🌐 Project](https://darlingyin.github.io/Proseek-Bench/) · [📊 Results JSON](../data/results/proseek-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d33cf72b973a76a35c53796d34dfd3a1a73c890f) |
 | **Related Benchmarks** | [PhoneBench](phonebench.en.md) · [DuplexGUI](duplexgui.en.md) · [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

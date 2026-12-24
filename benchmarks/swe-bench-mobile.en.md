@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-02-10` |
 | **Core Focus** | A hosted industrial mobile software engineering benchmark of 50 real tasks from XiaoHongShu's ~5GB Swift/Objective-C iOS codebase pairing PRDs and Figma/reference visuals with 449 diff-based intent assertions. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Multi-language engineering` · `Architecture refactoring and review` · `Code and research workspaces` · `Multimodal and GUI` · `Execution success` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.09540v1) · [🌐 Project](https://swebenchmobile.com/) · [📊 Results JSON](../data/results/swe-bench-mobile.json) · [📚 Citations: 14](https://www.semanticscholar.org/paper/0bc543b5df20a19ab3820f91df9b0ed96129770f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2602.09540v1) · [🌐 Project](https://swebenchmobile.com/) · [📊 Results JSON](../data/results/swe-bench-mobile.json) · [📚 Citations: 15](https://www.semanticscholar.org/paper/0bc543b5df20a19ab3820f91df9b0ed96129770f) |
 | **Related Benchmarks** | [SpaghettiCodeBench](spaghetticodebench.en.md) · [Spec2Repo](spec2repo.en.md) · [GoodCodeBench](goodcodebench.en.md) · [NL2Repo-Pro](nl2repo-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

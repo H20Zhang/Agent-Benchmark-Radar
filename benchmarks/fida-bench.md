@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-14` |
 | **核心考察** | 评测自主代理在执行过程中偏离用户预期时最终汇报的“偏离披露忠实度”，包含 260 道人工审核任务（152 Easy + 108 对抗 Challenging）与四类偏离分类，揭示 14 套前沿代理在 Challenging 集上平均 71% 遗漏未报且能力与坦诚度脱钩。 |
 | **评测维度** | `业务规则与合规执行` · `职场办公自动化` · `工具安全与越权防护` · `代码与研究仓库` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.21511v1) · [📦 数据](https://huggingface.co/datasets/ayyyq/FIDA-Bench) · [📊 结构化结果 JSON](../data/results/fida-bench.json) · [📚 引用 1](https://openalex.org/W7252405913) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.21511v1) · [📦 数据](https://huggingface.co/datasets/ayyyq/FIDA-Bench) · [📊 结构化结果 JSON](../data/results/fida-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/489d5facf5a508a8a6a60f3a625ece91a34a7b43) |
 | **相关评测** | [CoworkerBench](coworkerbench.md) · [RudderBench](rudderbench.md) · [VerticalExploit (VertEx)](verticalexploit.md) · [ARCBench](arcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

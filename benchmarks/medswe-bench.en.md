@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | A multilingual repository-level biomedical SWE benchmark of 81 formula-free feature tasks carved across 33 OSS repos, 8 translational domains, and 8 languages, graded by 669 red-teamed scientific-contract oracles and 1,469 P2P tests inside history-stripped offline containers. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01540v1) · [📊 Results JSON](../data/results/medswe-bench.json) · [📚 Citations: 1](https://openalex.org/W7242104259) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01540v1) · [📊 Results JSON](../data/results/medswe-bench.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/6940c05850c76b5560f540ecf27da4022865f745) |
 | **Related Benchmarks** | [CyberPlayground](cyberplayground.en.md) · [TestSuiteBench](testsuitebench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) · [GameSWE](gameswe.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

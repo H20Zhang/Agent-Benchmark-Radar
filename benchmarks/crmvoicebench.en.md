@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-15` |
 | **Core Focus** | Benchmarks dynamic voice agents over stateful enterprise CRM workflows (160 executable scenarios, 212 calls, 40 counterfactual pairs, 30 SQL CRM tools, adaptive voice caller), revealing severe reliability, policy-violation, and latency trade-offs across 11 end-to-end and cascaded voice systems. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23753v1) · [💻 Code](https://github.com/SalesforceAIResearch/CRMVoiceBench) · [📊 Results JSON](../data/results/crmvoicebench.json) · [📚 Citations: 0](https://openalex.org/W7252495753) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23753v1) · [💻 Code](https://github.com/SalesforceAIResearch/CRMVoiceBench) · [📊 Results JSON](../data/results/crmvoicebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d4698dcefc0d68acec2070b7c994e8124238449e) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [Cooperation Bench](cooperation-bench.en.md) · [CoworkerBench](coworkerbench.en.md) · [CRMArena-Pro](crmarena-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

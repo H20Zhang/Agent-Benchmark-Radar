@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Preregistered paired-twin benchmark (120 two-speaker C1 pairs plus C3 shared and C4 change probes) isolating write-stage false entity merges and answer cross-attribution of speaker-relative possessive references across Graphiti, Cognee, and Mem0. |
 | **Evaluation Facets** | `Long-term recall` · `Structured memory` · `Lifecycle integrity` · `Conversation and long histories` · `Answer quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25673v1) · [💻 Code](https://github.com/jarkeeper/my-mom-is-not-your-mom) · [📊 Results JSON](../data/results/my-mom-is-not-your-mom.json) · [📚 Citations: 0](https://openalex.org/W7252633036) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25673v1) · [💻 Code](https://github.com/jarkeeper/my-mom-is-not-your-mom) · [📊 Results JSON](../data/results/my-mom-is-not-your-mom.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/23993bb1b09e8be045b881cd38ba6d26b158d415) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [Revision-Ready Memory](revision-ready-memory.en.md) · [InjecMEM](injecmem.en.md) · [WorldMemArena](worldmemarena.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-11-30` |
 | **核心考察** | 覆盖 12 类 60 款交互式开源 TUI 应用共 365 题的视觉终端计算机操控基准，代理在无网络容器内仅凭渲染像素屏幕与键鼠操作（禁用后端 shell）；200 题 Hard 子集最强 GPT-6 Astra 仅 45.5%，开源权重最高仅 12.0%。 |
 | **评测维度** | `桌面操作系统操控` · `视觉定位与元素识别` · `跨应用工作流` · `环境状态核验` · `长程多步界面规划` · `代码与研究仓库` · `多模态与 GUI` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00173v1) · [💻 代码](https://github.com/terminalworld/TerminalWorld-Multimodal) · [📊 结构化结果 JSON](../data/results/terminalworld-multimodal.json) · [📚 引用 0](https://openalex.org/W7242030295) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.00173v1) · [💻 代码](https://github.com/terminalworld/TerminalWorld-Multimodal) · [📊 结构化结果 JSON](../data/results/terminalworld-multimodal.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d0ece17483ea49b05dd06b728fb27c18e3a86896) |
 | **相关评测** | [OSWorld](osworld.md) · [OSWorld-Verified](osworld-verified.md) · [AgenticVBench Pro](agenticvbench-pro.md) · [OSWorld 2.0](osworld-2.md) |
 <!-- BENCHMARK-CARD:END -->
 

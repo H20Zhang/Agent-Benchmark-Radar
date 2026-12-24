@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Coding & SWE Agents · 🔭 前沿 (Frontier) · `2026-11-25` |
 | **核心考察** | TokenWave AI 推出的 150 项生产级多语言开源库（中位 7.4 万行源码、含 44 个 2026 新仓）从零构建基准，以依赖分层特性规格与逐特性验收率 FAR 评测 10 小时离线长程交付，揭示 87.2% 测试通过下仅 61.7% FAR 与 7/600 完整交付。 |
 | **评测维度** | `代码生成与算法` · `仓库级工程与特性` · `多语言代码工程` · `架构重构与审查` · `代码与研究仓库` · `执行成功` · `轨迹质量` · `效率与成本` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38050v2) · [💻 代码](https://github.com/TokenWave-AI/NL2Repo-Pro) · [📦 数据](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) · [🏆 榜单](https://tokenwave-ai.github.io/NL2Repo-Pro/) · [📊 结构化结果 JSON](../data/results/nl2repo-pro.json) · [📚 引用 2](https://openalex.org/W7241948012) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38050v2) · [💻 代码](https://github.com/TokenWave-AI/NL2Repo-Pro) · [📦 数据](https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro) · [🏆 榜单](https://tokenwave-ai.github.io/NL2Repo-Pro/) · [📊 结构化结果 JSON](../data/results/nl2repo-pro.json) · [📚 引用 0](https://www.semanticscholar.org/paper/ade07d552f362d1754661e18a4ea85312059fd73) |
 | **相关评测** | [SpaghettiCodeBench](spaghetticodebench.md) · [Spec2Repo](spec2repo.md) · [E2E-SWE](e2e-swe.md) · [GoodCodeBench](goodcodebench.md) |
 <!-- BENCHMARK-CARD:END -->
 

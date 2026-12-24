@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Evaluates goal-directed initiative in role-based business advisory agents across 150 task families (750 interactive tasks) spanning Beauty, Coding Education, and SaaS under five controlled conditions (Natural-Base, Known-Need, Explicit-Request, No-Opportunity, Explicit-Refusal) with stateful tools and explicit action-authorization checks. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Enterprise workflows and CRM` · `Workplace automation` · `Conversation and long histories` · `Documents and corpora` · `Databases and tables` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03181v1) · [💻 Code](https://github.com/3ChatAI-NCT/rho-bench) · [📦 Data](https://huggingface.co/datasets/3chat/rho-bench) · [📊 Results JSON](../data/results/rho-bench.json) · [📚 Citations: 0](https://openalex.org/W7242345867) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.03181v1) · [💻 Code](https://github.com/3ChatAI-NCT/rho-bench) · [📦 Data](https://huggingface.co/datasets/3chat/rho-bench) · [📊 Results JSON](../data/results/rho-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/406442b783891b654728d6cb9c3644aaa1cdf554) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [CoworkerBench](coworkerbench.en.md) · [Cooperation Bench](cooperation-bench.en.md) · [CRMArena-Pro](crmarena-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

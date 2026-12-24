@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-14` |
 | **核心考察** | 覆盖营销活动投前/投中/投后全生命周期的 160 项从业者实务任务（6 大域、18 场景、2,106 份脱敏多格式文件、3,352 条二值细则、离线 Harbor 容器），揭示 13 套前沿代理交付通过率达 99.4% 但商业判断得分仅 0.1272–0.2257（专家 Oracle 0.9913）。 |
 | **评测维度** | `企业业务流与 CRM` · `职场办公自动化` · `文档与语料库` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22656v3) · [💻 代码](https://github.com/Noumena-Marketing-AI/noumena-evaluation) · [📦 数据](https://huggingface.co/datasets/Noumena-AI/CMO-Bench) · [📊 结构化结果 JSON](../data/results/cmo-bench.json) · [📚 引用 0](https://openalex.org/W7252388807) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22656v3) · [💻 代码](https://github.com/Noumena-Marketing-AI/noumena-evaluation) · [📦 数据](https://huggingface.co/datasets/Noumena-AI/CMO-Bench) · [📊 结构化结果 JSON](../data/results/cmo-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/eb4c27c4ce87bcaf77f7215c1c68f3ce562bf638) |
 | **相关评测** | [FrontierCowork](frontiercowork.md) · [Context2Agent Bench](context2agent-bench.md) · [TheAgentCompany](theagentcompany.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

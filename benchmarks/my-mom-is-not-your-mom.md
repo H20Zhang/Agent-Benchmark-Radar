@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 预注册双说话人孪生措辞基准（120 对 C1 独立 + C3 共享 + C4 变更历史），通过直接读库审计与共享回答器隔离“my brother”相对指代在 Graphiti、Cognee 与 Mem0 中引发的写阶段错误合并（最高 32.5%）与跨人归因。 |
 | **评测维度** | `长期召回` · `结构化记忆` · `生命周期完整性` · `对话与长期历史` · `回答质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25673v1) · [💻 代码](https://github.com/jarkeeper/my-mom-is-not-your-mom) · [📊 结构化结果 JSON](../data/results/my-mom-is-not-your-mom.json) · [📚 引用 0](https://openalex.org/W7252633036) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.25673v1) · [💻 代码](https://github.com/jarkeeper/my-mom-is-not-your-mom) · [📊 结构化结果 JSON](../data/results/my-mom-is-not-your-mom.json) · [📚 引用 0](https://www.semanticscholar.org/paper/23993bb1b09e8be045b881cd38ba6d26b158d415) |
 | **相关评测** | [HEAMS](heams.md) · [Revision-Ready Memory](revision-ready-memory.md) · [InjecMEM](injecmem.md) · [WorldMemArena](worldmemarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

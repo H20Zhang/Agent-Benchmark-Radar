@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-14` |
 | **Core Focus** | Large-scale benchmark for dedicated 'System 1' agentic lifecycle decision models spanning 15,696 items (80 tasks, 8 domains: Memory, Relevance, Skill, Rules, Safety, Trace scoring, Rubrics, Quality; 4,287 Agent-Native vs. 11,409 Adapted) across 18 decision models and 5 general LLM judges. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Workplace automation` · `Tool safety and injection defense` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22634v1) · [📦 Data](https://huggingface.co/datasets/tencent/AS1Bench) · [📊 Results JSON](../data/results/as1bench.json) · [📚 Citations: 0](https://openalex.org/W7252464385) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22634v1) · [📦 Data](https://huggingface.co/datasets/tencent/AS1Bench) · [📊 Results JSON](../data/results/as1bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/0f64c99b9ba5106e464551f4547c343f8f3d45db) |
 | **Related Benchmarks** | [ATBench](atbench.en.md) · [C-Bench](c-bench.en.md) · [RudderBench](rudderbench.en.md) · [VerticalExploit (VertEx)](verticalexploit.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

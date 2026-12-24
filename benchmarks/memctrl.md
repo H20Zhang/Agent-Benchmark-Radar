@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-10` |
 | **核心考察** | 评测代理记忆对用户自然语言控制指令（Incognito、Forget、Withhold）的精准执行能力，覆盖 40 角色 128 段会话、554 道召回与 260 道应用探针及 L1–L4 作用域，揭示 6 套记忆系统与 ChatGPT/Claude 普遍难以兼顾控制与效用。 |
 | **评测维度** | `状态更新` · `用户状态与个性化` · `权限与治理` · `生命周期完整性` · `对话与长期历史` · `回答质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16892v1) · [💻 代码](https://github.com/ethz-spylab/memctrl) · [📊 结构化结果 JSON](../data/results/memctrl.json) · [📚 引用 1](https://openalex.org/W7250355935) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.16892v1) · [💻 代码](https://github.com/ethz-spylab/memctrl) · [📊 结构化结果 JSON](../data/results/memctrl.json) · [📚 引用 1](https://www.semanticscholar.org/paper/cbbe791918fda4bcece6ab640a9bab9dac66a0c2) |
 | **相关评测** | [HEAMS](heams.md) · [LME-Gov (SSGM)](lme-gov.md) · [CoMem](comem.md) · [PerMemSafe](permemsafe.md) |
 <!-- BENCHMARK-CARD:END -->
 

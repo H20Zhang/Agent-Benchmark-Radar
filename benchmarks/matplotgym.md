@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-05` |
 | **核心考察** | 从 11 个科学领域 265 篇已发表论文的原始数据与绘图脚本提炼的 668 项科学图复现基准，采用 6 项确定性程序化检查（无 VLM 裁判），最强模型均分仅 58.0/100 且稳定复现率 ≤5.1%。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.08586v1) · [📊 结构化结果 JSON](../data/results/matplotgym.json) · [📚 引用 0](https://openalex.org/W7247812041) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.08586v1) · [📊 结构化结果 JSON](../data/results/matplotgym.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4ec6c50b7c56e949730e53988ce91b8e7f1f8164) |
 | **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [FDABench2](fdabench2.md) · [KramaBench](kramabench.md) · [Dream-Folding-Bench](dream-folding-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

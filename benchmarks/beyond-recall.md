@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-11` |
 | **核心考察** | 跨图像、图表、多页 PDF 与视频的细粒度多模态长期代理记忆基准，覆盖 1,163 条轨迹、23,775 段会话与 1,269 道问答共 11 项检索、推理与管理任务，揭示完整证据获取率 70.0% 但条件回答准确率仅 40.7%。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `生命周期完整性` · `对话与长期历史` · `文档与语料库` · `多源与异构数据` · `回答质量` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18117v1) · [💻 代码](https://github.com/Moritze-Chenyu/BeyondRecall) · [📦 数据](https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall) · [🌐 项目](https://beyond-recall.github.io/) · [📊 结构化结果 JSON](../data/results/beyond-recall.json) · [📚 引用 0](https://openalex.org/W7251523624) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18117v1) · [💻 代码](https://github.com/Moritze-Chenyu/BeyondRecall) · [📦 数据](https://huggingface.co/datasets/Moritze-Chenyu/BeyondRecall) · [🌐 项目](https://beyond-recall.github.io/) · [📊 结构化结果 JSON](../data/results/beyond-recall.json) · [📚 引用 0](https://www.semanticscholar.org/paper/0e6287190e15a2a18d1f213770f385fcea38ea6c) |
 | **相关评测** | [HEAMS](heams.md) · [WorldMemArena](worldmemarena.md) · [OmniMemBench](omnimembench.md) · [LifeTrail](lifetrail.md) |
 <!-- BENCHMARK-CARD:END -->
 

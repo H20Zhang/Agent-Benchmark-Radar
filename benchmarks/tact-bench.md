@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-11-24` |
 | **核心考察** | 在含 33 个可执行数据库工具与自然语言政策手册的有状态零售环境中，以自适应社会工程对话（TACT-Base）与良性任务信任预热（TACT-TrustPrime）共 2,024 对抗 + 828 良性任务，结合 AFR 与配对选择性可信度（PST）评测工具智能体的安全拒答与业务保真能力。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `工具安全与越权防护` · `对话与长期历史` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.31756v1) · [💻 代码](https://github.com/IliaHashemiRad/TACTBench) · [📊 结构化结果 JSON](../data/results/tact-bench.json) · [📚 引用 0](https://openalex.org/W7239808972) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.31756v1) · [💻 代码](https://github.com/IliaHashemiRad/TACTBench) · [📊 结构化结果 JSON](../data/results/tact-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/b6334d2262b484e02bd2419795db45f6e11d87cf) |
 | **相关评测** | [CRM-Agent-Bench](crm-agent-bench.md) · [CareCall-Bench](carecall-bench.md) · [CRMArena-Pro](crmarena-pro.md) · [CoworkerBench](coworkerbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

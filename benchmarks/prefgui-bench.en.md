@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-12` |
 | **Core Focus** | Offline mobile GUI benchmark of 1,881 verified tasks from 1,144 physical Android cross-app trajectories across 661 personas isolating preference-conditioned selective information use at atomic-fact granularity; 7 models hit >95% type-action accuracy yet peak at just 49.9% precision and 18.8% recall. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Answer quality` · `Execution success` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20095v1) · [📊 Results JSON](../data/results/prefgui-bench.json) · [📚 Citations: 0](https://openalex.org/W7252308108) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20095v1) · [📊 Results JSON](../data/results/prefgui-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/cc504066137249404f37d8be30291d1fc387044a) |
 | **Related Benchmarks** | [ProSeek-Bench](proseek-bench.en.md) · [MobileWorld-Safety](mobileworld-safety.en.md) · [MobileWorldSafety](mobileworldsafety.en.md) · [OS-Omni](os-omni.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

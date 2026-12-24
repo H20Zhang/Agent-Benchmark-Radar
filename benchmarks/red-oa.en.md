@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-11` |
 | **Core Focus** | First examiner-citation-grounded multimodal design-patent prior-art retrieval benchmark (329 fully human-audited USPTO §102/§103 Office Actions over an 8,133-patent time-filtered pool), showing global CLIP similarity collapses (<=17.4%) and even multimodal late interaction (DALI) reaches only 29.5–30.3% §103 mAP@10. |
 | **Evaluation Facets** | `Relevance and recall` · `Reasoning-intensive retrieval` · `Multimodal retrieval` · `Documents and corpora` · `Retrieval quality` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18571v1) · [📦 Data](https://huggingface.co/datasets/red-oa/red-oa) · [📊 Results JSON](../data/results/red-oa.json) · [📚 Citations: 0](https://openalex.org/W7251695604) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18571v1) · [📦 Data](https://huggingface.co/datasets/red-oa/red-oa) · [📊 Results JSON](../data/results/red-oa.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/d8dec92734a51885ef7d7b56026e9bc556db7398) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [MuDABench](mudabench.en.md) · [Bright-Pro](bright-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

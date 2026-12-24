@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-26` |
 | **Core Focus** | Oracle-free visual GUI traversal testing benchmark spanning 20 web apps (10 real open-source + 10 commercial mocks) and 95 differential-replay-verified defects distilled from 3,595 real bug fixes, where screenshot-only agents achieve 6.3%–42.1% Recall in a simple harness and 72.6% (43.7% F1) under Claude Code (Opus 5.5). |
 | **Evaluation Facets** | `Web action execution` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Robustness and safety` · `Executable verification` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35635v1) · [📊 Results JSON](../data/results/guitar-bench.json) · [📚 Citations: 0](https://openalex.org/W7241577159) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35635v1) · [📊 Results JSON](../data/results/guitar-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/46db780e360390ef115ca2bfac4a39c282b1f25c) |
 | **Related Benchmarks** | [DuplexGUI](duplexgui.en.md) · [OSWorld 2.0](osworld-2.en.md) · [DeepWork](deepwork.en.md) · [EgoUseBench](egousebench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

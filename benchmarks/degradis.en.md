@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-13` |
 | **Core Focus** | First OCR-calibrated, severity-controlled corruption-robustness benchmark for visual document retrieval across 13,551 pages (ViDoRe V1, financial reports/slides, and 1,600 look-alike pages) and 15 systems, exposing 90.3% defocus collapse on financial pages and single-vector template blindness. |
 | **Evaluation Facets** | `Relevance and recall` · `Multimodal retrieval` · `Reliability and robustness` · `Documents and corpora` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20428v1) · [💻 Code](https://github.com/utkarsh-lal/degradis) · [📦 Data](https://huggingface.co/datasets/utkarsh-lal/degradis) · [📊 Results JSON](../data/results/degradis.json) · [📚 Citations: 0](https://openalex.org/W7252469884) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.20428v1) · [💻 Code](https://github.com/utkarsh-lal/degradis) · [📦 Data](https://huggingface.co/datasets/utkarsh-lal/degradis) · [📊 Results JSON](../data/results/degradis.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/321d23d7d4c2f4b50bd31edc04dfa721f216b848) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [BEIR](beir.en.md) · [LeakDojo](leakdojo.en.md) · [MExAS](mexas.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

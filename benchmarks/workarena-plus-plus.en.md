@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · ↗ Transition · `2024-07-07` |
 | **Core Focus** | Compositional enterprise workflow benchmark of 682 multi-step ServiceNow tasks (L2 explicit workflows and L3 implicit company-protocol workflows) testing planning, arithmetic/logical reasoning, retrieval, memorization, and infeasibility detection. |
 | **Evaluation Facets** | `Web action execution` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.05291) · [💻 Code](https://github.com/ServiceNow/WorkArena) · [🌐 Project](https://servicenow.github.io/WorkArena/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/workarena-plus-plus.json) · [📚 Citations: 139](https://www.semanticscholar.org/paper/be57ec6664b5600810c534f7cc50a9325e9d4f3f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2407.05291) · [💻 Code](https://github.com/ServiceNow/WorkArena) · [🌐 Project](https://servicenow.github.io/WorkArena/) · [🏆 Leaderboard](https://huggingface.co/spaces/ServiceNow/browsergym-leaderboard) · [📊 Results JSON](../data/results/workarena-plus-plus.json) · [📚 Citations: 148](https://www.semanticscholar.org/paper/be57ec6664b5600810c534f7cc50a9325e9d4f3f) |
 | **Related Benchmarks** | [DeepWork](deepwork.en.md) · [OS-Omni](os-omni.en.md) · [OSWorld 2.0](osworld-2.en.md) · [OS-Marathon](os-marathon.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

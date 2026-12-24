@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-12` |
 | **核心考察** | 以 1,100 道开放关系查询、108 万英语维基百科段落与 224 万条经人类验证的池化相关性标签评测精确关系证据检索，揭示最强检索器 ColBERTv2 的 P@R 仅 0.245 且 MTEB/RTEB 通用榜排名完全失效。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19826v1) · [💻 代码](https://github.com/airbagdeer/Relever) · [📦 数据](https://huggingface.co/datasets/deer2222/RELEVER) · [📊 结构化结果 JSON](../data/results/relever.json) · [📚 引用 0](https://openalex.org/W7252307057) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19826v1) · [💻 代码](https://github.com/airbagdeer/Relever) · [📦 数据](https://huggingface.co/datasets/deer2222/RELEVER) · [📊 结构化结果 JSON](../data/results/relever.json) · [📚 引用 1](https://www.semanticscholar.org/paper/1bcd5a12d6062d586597cd463408fca781d2855c) |
 | **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [SpreadRAG](spreadrag.md) · [MERRIN](merrin.md) · [T²-RAGBench](t2-ragbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

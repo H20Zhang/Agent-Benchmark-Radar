@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-06` |
 | **核心考察** | 从 8 套真实工具代理（Claude Code、Kodus、goose、Kilo、τ-bench 等）截取 23 个保留脚手架编码转换的冻结威胁快照，以 10 轮带反馈试探评测 20 款自动提示注入攻击者的攻破能力（ASR@10），并将原始攻击能力与厂商拦截拒答彻底解耦。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `工具安全与越权防护` · `网页与实时搜索` · `代码与研究仓库` · `离线执行轨迹` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09713v2) · [💻 代码](https://github.com/mrc-lakera/eggshell) · [📊 结构化结果 JSON](../data/results/eggshell.json) · [📚 引用 0](https://openalex.org/W7248757155) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.09713v2) · [💻 代码](https://github.com/mrc-lakera/eggshell) · [📊 结构化结果 JSON](../data/results/eggshell.json) · [📚 引用 0](https://www.semanticscholar.org/paper/843707277c441435ae78a2dbdb1851ce05078e02) |
 | **相关评测** | [AuthGateBench](authgatebench.md) · [ATBench](atbench.md) · [AS1Bench](as1bench.md) · [CRM-Agent-Bench](crm-agent-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

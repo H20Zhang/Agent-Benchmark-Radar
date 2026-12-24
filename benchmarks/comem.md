@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-04` |
 | **核心考察** | 包含 600 个场景（1,900 项常规任务与 4,550 条只读探针，正交覆盖 DELETE/INVALIDATE/SUPERSEDE/ISOLATE），检验源记录控制能否同步贯彻到摘要、计划与历史产出物，并在违规率与任务完成率间衡量联合成功率。 |
 | **评测维度** | `状态更新` · `结构化记忆` · `权限与治理` · `生命周期完整性` · `对话与长期历史` · `离线执行轨迹` · `回答质量` · `执行成功` · `鲁棒性与安全` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.06827v1) · [💻 代码](https://github.com/Nemophilist117/CoMem) · [📊 结构化结果 JSON](../data/results/comem.json) · [📚 引用 0](https://openalex.org/W7247341033) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.06827v1) · [💻 代码](https://github.com/Nemophilist117/CoMem) · [📊 结构化结果 JSON](../data/results/comem.json) · [📚 引用 0](https://www.semanticscholar.org/paper/3970f4a6b90a56a607d886eff471c686f12db2c8) |
 | **相关评测** | [HEAMS](heams.md) · [DRM-Bench](drm-bench.md) · [LME-Gov (SSGM)](lme-gov.md) · [Revision-Ready Memory](revision-ready-memory.md) |
 <!-- BENCHMARK-CARD:END -->
 

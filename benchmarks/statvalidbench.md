@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 评测数据分析代理在 72 道六类统计陷阱模拟题（可执行参考答案）与 20 道统计专家复核公开数据题上的统计结论支撑度，区分代码跑通与统计推断有效。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `统计与因果` · `代码与研究仓库` · `回答质量` · `执行成功` · `鲁棒性与安全` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26972v1) · [💻 代码](https://github.com/liangyou03/StatValidBench) · [📊 结构化结果 JSON](../data/results/statvalidbench.json) · [📚 引用 0](https://openalex.org/W7252746434) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26972v1) · [💻 代码](https://github.com/liangyou03/StatValidBench) · [📊 结构化结果 JSON](../data/results/statvalidbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/bad967a4fc6dce3dfc5a738a4166f3117e9b260d) |
 | **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [DeltaScience](deltascience.md) · [HEP-Ex-Bench](hep-ex-bench.md) · [StructReveal-Bench](structreveal-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

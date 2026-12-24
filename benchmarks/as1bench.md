@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-14` |
 | **核心考察** | 腾讯微信团队推出的智能体全生命周期“系统 1”快思决策基准，包含 15,696 条双语样本（80 任务、8 大生命周期域、3 种类型化输出原语），对比 18 款专用决策模型与 5 款通用大模型裁判，揭示专用模型在轨迹原生项上仍有 18–31pp 陡降。 |
 | **评测维度** | `函数与 API 调用` · `业务规则与合规执行` · `职场办公自动化` · `工具安全与越权防护` · `多源与异构数据` · `离线执行轨迹` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22634v1) · [📦 数据](https://huggingface.co/datasets/tencent/AS1Bench) · [📊 结构化结果 JSON](../data/results/as1bench.json) · [📚 引用 0](https://openalex.org/W7252464385) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22634v1) · [📦 数据](https://huggingface.co/datasets/tencent/AS1Bench) · [📊 结构化结果 JSON](../data/results/as1bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/0f64c99b9ba5106e464551f4547c343f8f3d45db) |
 | **相关评测** | [ATBench](atbench.md) · [C-Bench](c-bench.md) · [RudderBench](rudderbench.md) · [VerticalExploit (VertEx)](verticalexploit.md) |
 <!-- BENCHMARK-CARD:END -->
 

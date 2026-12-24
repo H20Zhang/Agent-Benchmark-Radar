@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-05` |
 | **核心考察** | 面向 10 套耦合企业 Web 应用与 6 大行业的 306 题四层级（L1–L4）无头 Chrome 基准与写时复制可分叉 RL 环境，强制纯浏览器/文件操作、零 LLM 裁判与 SHA-256 存证；13 模型前沿拉丁方测试从 L1 94.4% 骤降至 L4 0.0%。 |
 | **评测维度** | `网页交互执行` · `跨应用工作流` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.08483v1) · [📊 结构化结果 JSON](../data/results/deepwork.json) · [📚 引用 0](https://openalex.org/W7247812365) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.08483v1) · [📊 结构化结果 JSON](../data/results/deepwork.json) · [📚 引用 0](https://www.semanticscholar.org/paper/087c7bfecb50d997f6899a2fefde82a9e7026c97) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [DuplexGUI](duplexgui.md) · [OS-Omni](os-omni.md) · [ShellOrScreen](shellorscreen.md) |
 <!-- BENCHMARK-CARD:END -->
 

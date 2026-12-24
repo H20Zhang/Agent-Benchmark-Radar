@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | CIDR 2027 benchmark of 68 syntactically and semantically polluted CSV files plus 1 control evaluating exact whole-table semantic reconstruction across conventional parsers and three agentic parsing architectures, where Hybrid GPT-5.6 Sol reaches 84.1% vs. CleverCSV's 55.1%. |
 | **Evaluation Facets** | `Data code generation` · `Data understanding and exploration` · `Data engineering and warehouses` · `Documents and corpora` · `Code and research workspaces` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13274v1) · [💻 Code](https://github.com/utndatasystems/csvstorm) · [📦 Data](https://huggingface.co/datasets/csvstorm/csvstorm) · [🌐 Project](https://github.com/utndatasystems/agentic-parsing) · [📊 Results JSON](../data/results/csvstorm.json) · [📚 Citations: 0](https://openalex.org/W7249747585) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13274v1) · [💻 Code](https://github.com/utndatasystems/csvstorm) · [📦 Data](https://huggingface.co/datasets/csvstorm/csvstorm) · [🌐 Project](https://github.com/utndatasystems/agentic-parsing) · [📊 Results JSON](../data/results/csvstorm.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c01245c5ad91b01199610e47483ae41d8df39aff) |
 | **Related Benchmarks** | [CleanBench](cleanbench.en.md) · [FDABench2](fdabench2.en.md) · [AI4Sci-Bench](ai4sci-bench.en.md) · [DataTrace](datatrace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

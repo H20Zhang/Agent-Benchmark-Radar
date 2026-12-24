@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-15` |
 | **核心考察** | Salesforce AI Research 推出的有状态企业 CRM 动态语音智能体基准，涵盖 160 个可执行场景（212 通电话、80 个反事实配对、30 个公开 SQL CRM 工具）与动态自适应来电者，评测 11 套端到端音频与级联系统的 6 项能力指标及首音频延迟。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `企业业务流与 CRM` · `职场办公自动化` · `对话与长期历史` · `数据库与表格` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23753v1) · [💻 代码](https://github.com/SalesforceAIResearch/CRMVoiceBench) · [📊 结构化结果 JSON](../data/results/crmvoicebench.json) · [📚 引用 0](https://openalex.org/W7252495753) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23753v1) · [💻 代码](https://github.com/SalesforceAIResearch/CRMVoiceBench) · [📊 结构化结果 JSON](../data/results/crmvoicebench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d4698dcefc0d68acec2070b7c994e8124238449e) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [Cooperation Bench](cooperation-bench.md) · [CoworkerBench](coworkerbench.md) · [CRMArena-Pro](crmarena-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

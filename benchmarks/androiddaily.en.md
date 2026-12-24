@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-05-26` |
 | **Core Focus** | Real-device mobile GUI agent benchmark of 350 daily-use tasks across 94 high-frequency closed-source Android apps, paired with GRADE, a process-aware three-tier trajectory verifier achieving 87.37% human agreement without hidden internal app probes. |
 | **Evaluation Facets** | `Mobile GUI control` · `Cross-app workflow` · `Environment state verification` · `Long-horizon UI planning` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.27761v1) · [📊 Results JSON](../data/results/androiddaily.json) · [📚 Citations: 11](https://openalex.org/W7162661743) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2605.27761v1) · [📊 Results JSON](../data/results/androiddaily.json) · [📚 Citations: 13](https://www.semanticscholar.org/paper/b9a7ad7589f19f0400ccff85dcecccd0e3c85eb7) |
 | **Related Benchmarks** | [ProSeek-Bench](proseek-bench.en.md) · [OS-Omni](os-omni.en.md) · [AgenticVBench Pro](agenticvbench-pro.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

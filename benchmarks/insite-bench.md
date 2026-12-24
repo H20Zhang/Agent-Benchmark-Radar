@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 在 145 个真实网站的 802 道任务上给定起始 URL 与站点边界，将“找到来源之后的多模态站内证据获取”从开放网页搜源中剥离评测。 |
 | **评测维度** | `迭代式搜索` · `多模态检索` · `轨迹诊断` · `网页与实时搜索` · `多模态与 GUI` · `回答质量` · `检索质量` · `轨迹质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02456v1) · [📦 数据](https://huggingface.co/datasets/John1208/InSite-Bench) · [📊 结构化结果 JSON](../data/results/insite-bench.json) · [📚 引用 0](https://openalex.org/W7242137531) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.02456v1) · [📦 数据](https://huggingface.co/datasets/John1208/InSite-Bench) · [📊 结构化结果 JSON](../data/results/insite-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c1d1f7388d4015c7a565899668d97491dddd189e) |
 | **相关评测** | [MC-Search](mc-search.md) · [StreamDR](streamdr.md) · [CruxSearch](cruxsearch.md) · [MERRIN](merrin.md) |
 <!-- BENCHMARK-CARD:END -->
 

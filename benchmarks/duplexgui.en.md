@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Cross-platform full-duplex GUI interaction benchmark built on WebArena-Verified, AndroidWorld, and OSWorld-Verified (473 base tasks, 2,831 fixed interaction instances, plus model-conditioned coordination episodes), exposing severe gaps between understanding mid-task user updates (66–69%) and executing them (18–34%). |
 | **Evaluation Facets** | `Desktop OS control` · `Web action execution` · `Mobile GUI control` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26760v1) · [📊 Results JSON](../data/results/duplexgui.json) · [📚 Citations: 0](https://openalex.org/W7252688992) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26760v1) · [📊 Results JSON](../data/results/duplexgui.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/92e5a3ff92e2be295b18077326bfb4d7d3b328ae) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [OS-Omni](os-omni.en.md) · [DeepWork](deepwork.en.md) · [MyPCBench](mypcbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

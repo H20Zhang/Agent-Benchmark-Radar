@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-11-25` |
 | **Core Focus** | First-person wearable-context computer-use benchmark of 693 tasks grounded in >74 hours of egocentric video across local Amazon, YouTube, and Google Maps simulations, pairing Computer-Use, Offline Ego Use, and Online Ego Use (Graft/Refresh/Clarify) triplets where Online SR drops 26.3% relative to explicit Computer-Use. |
 | **Evaluation Facets** | `Web action execution` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Web and live search` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34466v2) · [📦 Data](https://huggingface.co/datasets/yurun-chen/EgoUseBench) · [📊 Results JSON](../data/results/egousebench.json) · [📚 Citations: 0](https://openalex.org/W7240055825) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.34466v2) · [📦 Data](https://huggingface.co/datasets/yurun-chen/EgoUseBench) · [📊 Results JSON](../data/results/egousebench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/fad092e2f4d6e7310a60bdca4e2daad82ce3f63f) |
 | **Related Benchmarks** | [DeepWork](deepwork.en.md) · [DuplexGUI](duplexgui.en.md) · [OSWorld 2.0](osworld-2.en.md) · [GUITAR-Bench](guitar-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

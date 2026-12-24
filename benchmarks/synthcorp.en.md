@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-10` |
 | **Core Focus** | Generates data-agent benchmarks by simulating business events, materializing databases and documents, and checking executable gold programs against provenance logs. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.14765v1) · [📊 Results JSON](../data/results/synthcorp.json) · [📚 Citations: 0](https://openalex.org/W7225984305) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.14765v1) · [📊 Results JSON](../data/results/synthcorp.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/b62e9c47bb960b28c1c728de6334826f9402cf06) |
 | **Related Benchmarks** | [Spider](spider.en.md) · [KramaBench](kramabench.en.md) · [MLE-bench](mle-bench.en.md) · [BIRD](bird.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

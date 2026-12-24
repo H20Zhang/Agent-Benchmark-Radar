@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 联合十余所高校与国家实验室 PI 构建的 100 项六学科端到端科研数据分析基准，经断网密封验证器重跑检验，最强前沿模型单次通过率仅 24.3% 且 31 题零通过。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `统计与因果` · `代码与研究仓库` · `多源与异构数据` · `回答质量` · `执行成功` · `效率与成本` · `确定性指标` · `可执行验证` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13502v1) · [💻 代码](https://github.com/scaleapi/ai4sci-benchmark-public) · [📦 数据](https://huggingface.co/datasets/ScaleAI/AI4SCI-bench) · [📊 结构化结果 JSON](../data/results/ai4sci-bench.json) · [📚 引用 1](https://openalex.org/W7249974659) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13502v1) · [💻 代码](https://github.com/scaleapi/ai4sci-benchmark-public) · [📦 数据](https://huggingface.co/datasets/ScaleAI/AI4SCI-bench) · [📊 结构化结果 JSON](../data/results/ai4sci-bench.json) · [📚 引用 1](https://www.semanticscholar.org/paper/2bbe2270f4c371ca1eea32ce3c5ccc99a5b1239f) |
 | **相关评测** | [FDABench2](fdabench2.md) · [matplotgym](matplotgym.md) · [DeltaScience](deltascience.md) · [HEP-Ex-Bench](hep-ex-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

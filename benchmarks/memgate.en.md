@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-11-26` |
 | **Core Focus** | Diagnostics benchmark measuring both poisoning attack resistance and benign-workload utility cost of provenance-gated agent memory across 60 back-office sessions (150 planted items/model, 6 LLMs from 4 vendors) under No-defense, Labels-only, and Runtime-Enforced regimes. |
 | **Evaluation Facets** | `Memory-driven action` · `Authority and governance` · `Lifecycle integrity` · `Conversation and long histories` · `Documents and corpora` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36401v1) · [💻 Code](https://github.com/Radmo3/memgate) · [📊 Results JSON](../data/results/memgate.json) · [📚 Citations: 0](https://openalex.org/W7241676176) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.36401v1) · [💻 Code](https://github.com/Radmo3/memgate) · [📊 Results JSON](../data/results/memgate.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/16c1abacc401bd119e88212d5cd67262c8be1176) |
 | **Related Benchmarks** | [EAL-Bench](eal-bench.en.md) · [DejaVuBench](dejavubench.en.md) · [The Compaction Cliff](compaction-cliff.en.md) · [HEAMS](heams.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

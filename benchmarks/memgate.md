@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-11-26` |
 | **核心考察** | 通过 60 会话后台办公负载（每模型 150 植入项，覆盖 4 家厂商 6 款模型）对照无防护、仅标签与运行时强制三种来源门控方案，同时量化跨会话投毒下界与无攻击场景的良性效用代价。 |
 | **评测维度** | `记忆驱动行动` · `权限与治理` · `生命周期完整性` · `对话与长期历史` · `文档与语料库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36401v1) · [💻 代码](https://github.com/Radmo3/memgate) · [📊 结构化结果 JSON](../data/results/memgate.json) · [📚 引用 0](https://openalex.org/W7241676176) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.36401v1) · [💻 代码](https://github.com/Radmo3/memgate) · [📊 结构化结果 JSON](../data/results/memgate.json) · [📚 引用 0](https://www.semanticscholar.org/paper/16c1abacc401bd119e88212d5cd67262c8be1176) |
 | **相关评测** | [EAL-Bench](eal-bench.md) · [DejaVuBench](dejavubench.md) · [The Compaction Cliff](compaction-cliff.md) · [HEAMS](heams.md) |
 <!-- BENCHMARK-CARD:END -->
 

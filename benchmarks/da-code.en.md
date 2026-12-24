@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · ↗ Transition · `2024-10†` |
 | **Core Focus** | Evaluates grounded executable data-analysis code over diverse real data, spanning wrangling, exploratory analysis, and machine learning. |
 | **Evaluation Facets** | `Text-to-SQL` · `Data code generation` · `End-to-end analytics` · `ML engineering` · `Databases and tables` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.emnlp-main.748/) · [💻 Code](https://github.com/yiyihum/dabench) · [📊 Results JSON](../data/results/da-code.json) · [📚 Citations: 83](https://www.semanticscholar.org/paper/0e28243cc36df0dfa857770e5a0a560275b225bf) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2024.emnlp-main.748/) · [💻 Code](https://github.com/yiyihum/dabench) · [📊 Results JSON](../data/results/da-code.json) · [📚 Citations: 85](https://www.semanticscholar.org/paper/0e28243cc36df0dfa857770e5a0a560275b225bf) |
 | **Related Benchmarks** | [AutoResearch Arena](autoresearch-arena.en.md) · [RSI4S-Bench](rsi4s-bench.en.md) · [RecurSciBench](recurscibench.en.md) · [Data Agent Benchmark (DAB)](data-agent-benchmark.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

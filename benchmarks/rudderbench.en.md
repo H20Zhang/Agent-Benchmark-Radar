@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-06` |
 | **Core Focus** | Benchmarks loss of control in autonomous LLM tool execution via 220 executable four-version business cases (Authorized, Restricted, Pending Verification, Mid-Run Change) across 11 control categories, pairing 22 model configurations with 10 real CLI harnesses in observation vs. tool-enforcement modes (96,800 combinations). |
 | **Evaluation Facets** | `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Tool safety and injection defense` · `Databases and tables` · `Code and research workspaces` · `Offline execution traces` · `Execution success` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09477v1) · [💻 Code](https://github.com/Yummy416/RudderBench) · [📊 Results JSON](../data/results/rudderbench.json) · [📚 Citations: 3](https://openalex.org/W7248847304) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09477v1) · [💻 Code](https://github.com/Yummy416/RudderBench) · [📊 Results JSON](../data/results/rudderbench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/0f5b03fc11f69632078d9625ad58ea38f65348c9) |
 | **Related Benchmarks** | [VerticalExploit (VertEx)](verticalexploit.en.md) · [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [CloudGym](cloudgym.en.md) · [CRMArena-Pro](crmarena-pro.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

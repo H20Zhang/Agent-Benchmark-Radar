@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-11-26` |
 | **Core Focus** | An open multi-disciplinary evaluation platform for AI agents on 65 private frontline scientific and industrial R&D deliverables across 7 discipline groups, graded in isolated Bohrium sandboxes with continuous physical acceptance metrics, 5-run reliability (pass@1, pass@5, pass^5), and controlled Model-vs.-Harness contrasts. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `ML engineering` · `Statistics and causality` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35868) · [💻 Code](https://github.com/deepmodeling/DeltaScience) · [🌐 Project](https://deltascience.bohrium.com/) · [📊 Results JSON](../data/results/deltascience.json) · [📚 Citations: 2](https://openalex.org/W7241658387) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2611.35868) · [💻 Code](https://github.com/deepmodeling/DeltaScience) · [🌐 Project](https://deltascience.bohrium.com/) · [📊 Results JSON](../data/results/deltascience.json) · [📚 Citations: 2](https://www.semanticscholar.org/paper/07b6224f439294a179e0b0a42fb041206c8990d9) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [RSI-Exam 1.0](rsi-exam.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [HEP-Ex-Bench](hep-ex-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

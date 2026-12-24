@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Evaluates multimodal agentic search across 339 human-verified questions spanning 1-, 2-, and 3-image settings that require cross-image visual grounding, distributed evidence aggregation, and interleaved image-text web tool use. |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Multimodal retrieval` · `Web and live search` · `Multi-source and heterogeneous data` · `Answer quality` · `Retrieval quality` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.17347v1) · [📊 Results JSON](../data/results/mi-mmsearch.json) · [📚 Citations: 0](https://openalex.org/W7250402609) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.17347v1) · [📊 Results JSON](../data/results/mi-mmsearch.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/0c663cd932df58df3c0e703a267124720f05f7e6) |
 | **Related Benchmarks** | [MC-Search](mc-search.en.md) · [MERRIN](merrin.en.md) · [CruxSearch](cruxsearch.en.md) · [GeoSeek](geoseek.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

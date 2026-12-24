@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-11` |
 | **Core Focus** | Multi-agent economic interaction benchmark built on real U.S. BTS DB1B airline data (1,746 itineraries, 100 fixed 5-user tasks = 500 user goals, Scarce vs. Abundant supply, 63 symmetric/asymmetric runs) anchored against a MILP Pareto-optimal frontier. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Workplace automation` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19026v1) · [💻 Code](https://github.com/dvattk/AtauA-bench) · [📊 Results JSON](../data/results/ataua.json) · [📚 Citations: 0](https://openalex.org/W7251591365) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19026v1) · [💻 Code](https://github.com/dvattk/AtauA-bench) · [📊 Results JSON](../data/results/ataua.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/7611566e339a554502251c499d6ebdd1a2eef6a1) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [LifeArcBench](lifearcbench.en.md) · [MultiVerse](multiverse.en.md) · [ORGWorld](orgworld.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

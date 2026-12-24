@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-17` |
 | **Core Focus** | Live-web content acquisition benchmark (532 tasks across 8 categories in Webstone v5.0.0) using deterministic programmatic acceptance contracts to separate HTTP request success (94.9–97.4% RSR) from usable content delivery (43.4–75.6% TSR) for search and RAG agents. |
 | **Evaluation Facets** | `Live and evolving corpora` · `Reliability and robustness` · `Web and live search` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28703v1) · [💻 Code](https://github.com/lexmount/webstone) · [📦 Data](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 Leaderboard](https://webstone.lexmount.io) · [📊 Results JSON](../data/results/lexbench-web-fetch.json) · [📚 Citations: 0](https://openalex.org/W7252953033) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.28703v1) · [💻 Code](https://github.com/lexmount/webstone) · [📦 Data](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 Leaderboard](https://webstone.lexmount.io) · [📊 Results JSON](../data/results/lexbench-web-fetch.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c75c53accacff6d4f0bafac6a0ecb334e4083c04) |
 | **Related Benchmarks** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.en.md) · [EvidenceAgentBench](evidenceagentbench.en.md) · [MERRIN](merrin.en.md) · [EvidenceQuest](evidencequest.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Harvests 7.94M open-web schema.org SearchAction site-search endpoints (130,484 validated/annotated core), proves Brave web search misses 64% of sites' own top-10 results, and releases a 586-query federated site-selection benchmark where BM25 hits 0.276 vs. 0.669 nDCG@10 for LLM reranking. |
 | **Evaluation Facets** | `Relevance and recall` · `Iterative agentic search` · `Live and evolving corpora` · `Web and live search` · `Multi-source and heterogeneous data` · `Retrieval quality` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26861v1) · [💻 Code](https://github.com/AAIRE-Agents-AI-and-Retrieval/websearchactions) · [📦 Data](https://huggingface.co/datasets/aaire/websearchactions) · [📊 Results JSON](../data/results/websearchactions.json) · [📚 Citations: 0](https://openalex.org/W7252747778) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26861v1) · [💻 Code](https://github.com/AAIRE-Agents-AI-and-Retrieval/websearchactions) · [📦 Data](https://huggingface.co/datasets/aaire/websearchactions) · [📊 Results JSON](../data/results/websearchactions.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/a22104669e555f00d3ce6d7d21aa8a9b518cd4ff) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [EvoBrowseComp](evobrowsecomp.en.md) · [LiveBrowseComp](livebrowsecomp.en.md) · [BrowseComp-Plus](browsecomp-plus.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

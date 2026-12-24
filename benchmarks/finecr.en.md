@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-01` |
 | **Core Focus** | A paired dual-task code review benchmark of 500 manually verified actionable comments (349 review rounds across 240 PRs in 10 SWE-bench Python repos), labeled across 14 industry criteria and traced to resolution commits to compare raising vs. resolving identical review concerns. |
 | **Evaluation Facets** | `Issue resolution and patching` · `Test generation and verification` · `Architecture refactoring and review` · `Code and research workspaces` · `Answer quality` · `Execution success` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01019v1) · [📊 Results JSON](../data/results/finecr.json) · [📚 Citations: 0](https://openalex.org/W7242085693) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.01019v1) · [📊 Results JSON](../data/results/finecr.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/53bda151e792d1f0f944b19df716b3d2e5e779e3) |
 | **Related Benchmarks** | [MergeReady-Bench](mergeready-bench.en.md) · [Codit-Bench](codit-bench.en.md) · [VeilPRBench](veilprbench.en.md) · [SWE Refactor Bench](swe-refactor-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

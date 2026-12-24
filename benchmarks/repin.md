@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Agent Memory · 🔭 前沿 (Frontier) · `2026-12-01` |
 | **核心考察** | 基于 HD-EPIC 第一视角视频构建 5,669 题与 20,653 组指代组合，通过实例识别—位置追踪—方向估计链式配对问题与物体搬动追踪，诊断视觉语言模型的动态物体记忆更新盲区。 |
 | **评测维度** | `长期召回` · `状态更新` · `多模态记忆` · `多模态与 GUI` · `回答质量` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01173v1) · [🌐 项目](https://vjwq.github.io/RePin) · [📊 结构化结果 JSON](../data/results/repin.json) · [📚 引用 1](https://openalex.org/W7242235927) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.01173v1) · [🌐 项目](https://vjwq.github.io/RePin) · [📊 结构化结果 JSON](../data/results/repin.json) · [📚 引用 1](https://www.semanticscholar.org/paper/4bc99e2cd00e184d04cd27ef05254c6d4c8f10b4) |
 | **相关评测** | [LongMemEval-V2](longmemeval-v2.md) · [LifeTrail](lifetrail.md) · [AstroMemBench](astromembench.md) · [Beyond Recall](beyond-recall.md) |
 <!-- BENCHMARK-CARD:END -->
 

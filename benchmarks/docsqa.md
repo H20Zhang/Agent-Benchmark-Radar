@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-15` |
 | **核心考察** | 关联 467 道真实 GitHub Discussions 开发者支持问答、4,860 篇四产品固定文档、601 对页面标签与 1,926 条加权回答要点，联合解耦文档召回、要点覆盖、词元成本与文档充分性。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `文档与语料库` · `代码与研究仓库` · `回答质量` · `检索质量` · `效率与成本` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23599v1) · [💻 代码](https://github.com/PowderXu/DocsQA) · [📦 数据](https://github.com/PowderXu/docsqa-data) · [📊 结构化结果 JSON](../data/results/docsqa.json) · [📚 引用 0](https://openalex.org/W7252495999) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.23599v1) · [💻 代码](https://github.com/PowderXu/DocsQA) · [📦 数据](https://github.com/PowderXu/docsqa-data) · [📊 结构化结果 JSON](../data/results/docsqa.json) · [📚 引用 0](https://www.semanticscholar.org/paper/5328ca59563bcb698e9b86017e8673830d855929) |
 | **相关评测** | [MC-Search](mc-search.md) · [UniCoRn](unicorn.md) · [Bright-Pro](bright-pro.md) · [Agent Retrieval Bench](agent-retrieval-bench.md) |
 <!-- BENCHMARK-CARD:END -->
 

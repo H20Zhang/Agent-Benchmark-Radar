@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-15` |
 | **核心考察** | 跨 8 类真实数据源与 8 维分析歧义构造 1,600 道欠规范查询（4,462 组解释—答案对），系统对比给定条件、带提示端到端与无提示开放解析，揭示无提示答案召回率暴跌 28.6 个百分点。 |
 | **评测维度** | `端到端分析` · `数据理解与探索` · `业务语义与交付` · `文档与语料库` · `多源与异构数据` · `回答质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.24662v1) · [💻 代码](https://github.com/Ruyu-Li/DataAmbigBench) · [📊 结构化结果 JSON](../data/results/dataambigbench.json) · [📚 引用 0](https://openalex.org/W7252613863) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.24662v1) · [💻 代码](https://github.com/Ruyu-Li/DataAmbigBench) · [📊 结构化结果 JSON](../data/results/dataambigbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/ab43a4a464f089e965f8c8089ad084955238d998) |
 | **相关评测** | [FDABench2](fdabench2.md) · [WarehouseReliabilityBench](warehouse-reliability-bench.md) · [OntologyBench (Enterprise Data)](ontologybench-enterprise.md) · [DSArena](dsarena.md) |
 <!-- BENCHMARK-CARD:END -->
 

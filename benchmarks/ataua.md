@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-11` |
 | **核心考察** | 基于美国 BTS DB1B 真实航旅票价数据构建的多智能体商业经济基准（100 项多用户并发任务、500 旅客目标、稀缺与充裕供给、63 组对称/非对称博弈与 MILP 帕累托最优理论前沿），系统量化用户效用、供给收益与代币经济学。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `职场办公自动化` · `多步 API 组合编程` · `对话与长期历史` · `数据库与表格` · `执行成功` · `轨迹质量` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19026v1) · [💻 代码](https://github.com/dvattk/AtauA-bench) · [📊 结构化结果 JSON](../data/results/ataua.json) · [📚 引用 0](https://openalex.org/W7251591365) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.19026v1) · [💻 代码](https://github.com/dvattk/AtauA-bench) · [📊 结构化结果 JSON](../data/results/ataua.json) · [📚 引用 0](https://www.semanticscholar.org/paper/7611566e339a554502251c499d6ebdd1a2eef6a1) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [LifeArcBench](lifearcbench.md) · [MultiVerse](multiverse.md) · [ORGWorld](orgworld.md) |
 <!-- BENCHMARK-CARD:END -->
 

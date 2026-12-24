@@ -17,7 +17,7 @@
 | **Area & Stage** | Computer-Use & GUI Agents · 🔭 Frontier · `2026-12-02` |
 | **Core Focus** | Hybrid shell-and-GUI personal assistant benchmark of 207 tasks on an actively used Ubuntu desktop where critical situational facts are omitted from prompts, evaluating common-ground inference, non-disruptive execution, and preservation checks across 15 models. |
 | **Evaluation Facets** | `Desktop OS control` · `Cross-app workflow` · `Environment state verification` · `Dynamic UI and safety robustness` · `Long-horizon UI planning` · `Code and research workspaces` · `Multimodal and GUI` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04217v1) · [💻 Code](https://github.com/fbj2333/ShellOrScreen) · [📊 Results JSON](../data/results/shellorscreen.json) · [📚 Citations: 1](https://openalex.org/W7242510859) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.04217v1) · [💻 Code](https://github.com/fbj2333/ShellOrScreen) · [📊 Results JSON](../data/results/shellorscreen.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/575cb5f8ca5542145f50803c97264120cb0cc243) |
 | **Related Benchmarks** | [OSWorld 2.0](osworld-2.en.md) · [AgenticVBench Pro](agenticvbench-pro.en.md) · [DeepWork](deepwork.en.md) · [DuplexGUI](duplexgui.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-06` |
 | **Core Focus** | Evaluates experimental discovery in coding agents across 6 deterministic CPU-only hidden-mechanism environments requiring both a policy (bot.py) and a counterfactual mechanism predictor (model.py) scored deterministically without LLM judges. |
 | **Evaluation Facets** | `Data code generation` · `Data understanding and exploration` · `ML engineering` · `Statistics and causality` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09581v1) · [💻 Code](https://github.com/xieTwim/Lab-Games) · [📦 Data](https://huggingface.co/datasets/xieTwim/Lab-Games) · [📊 Results JSON](../data/results/lab-games.json) · [📚 Citations: 0](https://openalex.org/W7248830084) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.09581v1) · [💻 Code](https://github.com/xieTwim/Lab-Games) · [📦 Data](https://huggingface.co/datasets/xieTwim/Lab-Games) · [📊 Results JSON](../data/results/lab-games.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f9e60a77a64eb387f0f6bb49d5f0ffdae85dca97) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [DeltaScience](deltascience.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [StructReveal-Bench](structreveal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

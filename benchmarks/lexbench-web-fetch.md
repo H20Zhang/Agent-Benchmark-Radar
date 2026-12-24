@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-17` |
 | **核心考察** | 面向搜索与 RAG 智能体的实时网页内容获取基准（Webstone v5.0.0 八类 532 题），通过无 LLM 裁判的程序化验收契约拆解请求成功率（94.9%–97.4% RSR）与真实可用内容交付率（43.4%–75.6% TSR）。 |
 | **评测维度** | `实时与变化语料` · `可靠性与鲁棒性` · `网页与实时搜索` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.28703v1) · [💻 代码](https://github.com/lexmount/webstone) · [📦 数据](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 榜单](https://webstone.lexmount.io) · [📊 结构化结果 JSON](../data/results/lexbench-web-fetch.json) · [📚 引用 0](https://openalex.org/W7252953033) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.28703v1) · [💻 代码](https://github.com/lexmount/webstone) · [📦 数据](https://huggingface.co/datasets/Lexmount/LexBench-Web-Fetch) · [🏆 榜单](https://webstone.lexmount.io) · [📊 结构化结果 JSON](../data/results/lexbench-web-fetch.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c75c53accacff6d4f0bafac6a0ecb334e4083c04) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [EvidenceAgentBench](evidenceagentbench.md) · [MERRIN](merrin.md) · [EvidenceQuest](evidencequest.md) |
 <!-- BENCHMARK-CARD:END -->
 

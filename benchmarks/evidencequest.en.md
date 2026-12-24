@@ -17,7 +17,7 @@
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Evaluates tool-using web retrieval agents on 120 woven Brazilian Portuguese multi-hop numeric tasks served from a frozen 8,977-item offline 7-tool snapshot and graded deterministically without an LLM judge (99.0% human audit agreement). |
 | **Evaluation Facets** | `Reasoning-intensive retrieval` · `Iterative agentic search` · `Corpus state and feedback` · `Reliability and robustness` · `Web and live search` · `Multi-source and heterogeneous data` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16826v1) · [💻 Code](https://github.com/Polygl0t/EvidenceQuest) · [📦 Data](https://huggingface.co/datasets/Polygl0t/EvidenceQuest) · [📊 Results JSON](../data/results/evidencequest.json) · [📚 Citations: 0](https://openalex.org/W7250376615) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16826v1) · [💻 Code](https://github.com/Polygl0t/EvidenceQuest) · [📦 Data](https://huggingface.co/datasets/Polygl0t/EvidenceQuest) · [📊 Results JSON](../data/results/evidencequest.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/179eabb0ed9822f69a02acfdc698e9fd71d90a10) |
 | **Related Benchmarks** | [MERRIN](merrin.en.md) · [GISA](gisa.en.md) · [MC-Search](mc-search.en.md) · [DeepResearch Bench II](deepresearch-bench-ii.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

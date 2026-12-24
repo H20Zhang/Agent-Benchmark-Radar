@@ -17,7 +17,7 @@
 | **Area & Stage** | Agent Memory · ↗ Transition · `2025-06†` |
 | **Core Focus** | Broadens memory evaluation across factual and reflective memory, participation and observation scenarios, and effectiveness, efficiency, and capacity. |
 | **Evaluation Facets** | `Memory-driven action` · `Answer quality` · `Efficiency and cost` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.21605) · [💻 Code](https://github.com/import-myself/Membench) · [📊 Results JSON](../data/results/membench.json) · [📚 Citations: 109](https://www.semanticscholar.org/paper/ccdd3d4ba73aa28c538960f8ac91deba61cd670f) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2506.21605) · [💻 Code](https://github.com/import-myself/Membench) · [📊 Results JSON](../data/results/membench.json) · [📚 Citations: 117](https://www.semanticscholar.org/paper/ccdd3d4ba73aa28c538960f8ac91deba61cd670f) |
 | **Related Benchmarks** | [MemoryAgentBench](memoryagentbench.en.md) · [StructMemEval](structmemeval.en.md) · [LifeTrail](lifetrail.en.md) · [DC-Bench](dc-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

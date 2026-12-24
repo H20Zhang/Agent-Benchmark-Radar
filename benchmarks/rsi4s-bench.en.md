@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Evaluates three levels of recursive self-improvement across 48 scientific research projects in 5 domains—fixed-Meta program optimization (L3), self-modifying Meta Agent (L4), and cross-task transfer (L5)—showing L4 yields no net gain over L3 and L5 improves only 22/42 transfers. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `ML engineering` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Trajectory quality` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10785v1) · [💻 Code](https://github.com/PKU-YuanGroup/RSI4S) · [📊 Results JSON](../data/results/rsi4s-bench.json) · [📚 Citations: 1](https://openalex.org/W7248788970) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10785v1) · [💻 Code](https://github.com/PKU-YuanGroup/RSI4S) · [📊 Results JSON](../data/results/rsi4s-bench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/172ae481d1eec0da026e8c26045940062fc4606a) |
 | **Related Benchmarks** | [DA-Code](da-code.en.md) · [AutoResearch Arena](autoresearch-arena.en.md) · [DeltaScience](deltascience.en.md) · [RSI-Exam 1.0](rsi-exam.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

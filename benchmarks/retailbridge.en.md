@@ -14,7 +14,7 @@
 | --- | --- |
 | **Area & Stage** | RAG / Agentic Retrieval · 🔭 Frontier · `2026-10-18` |
 | **Core Focus** | Tests source routing and evidence chaining across simulated retail tables and text, separating reasoning depth, source multiplicity and evidence modality. |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.25096v1) · [💻 Code](https://github.com/DISL-Lab/RetailBridge) · [📦 Data](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 Results JSON](../data/results/retailbridge.json) · [📚 Citations: 0](https://openalex.org/W7223019397) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2610.25096v1) · [💻 Code](https://github.com/DISL-Lab/RetailBridge) · [📦 Data](https://github.com/DISL-Lab/RetailBridge/tree/main/data/benchmark) · [📊 Results JSON](../data/results/retailbridge.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/c1a84cd1dc87dc9562f54b8033f51a58e67c02ab) |
 | **Related Benchmarks** | [BEIR](beir.en.md) · [KILT](kilt.en.md) · [RGB](rgb.en.md) · [BRIGHT](bright.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

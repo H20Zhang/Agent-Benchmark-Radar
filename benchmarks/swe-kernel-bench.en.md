@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-14` |
 | **Core Focus** | IBM Research live GPU kernel optimization benchmark mined automatically from 55,210 merged PRs across 10 production libraries (160 initial CUDA/Triton/CuTe tasks; 1.77× median gold speedup); on H100 with GPU/NCU tools, leading Claude Opus 5 reaches 92% correctness yet matches shipped gold performance on only 58% of tasks, and A100 vs H100 flips the #1/#2 ranking. |
 | **Evaluation Facets** | `Code generation and algorithms` · `Repo-scale engineering and features` · `Debugging and defect repair` · `Code and research workspaces` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.21630v1) · [💻 Code](https://github.com/IBM/swe-kernel-bench) · [📊 Results JSON](../data/results/swe-kernel-bench.json) · [📚 Citations: 0](https://openalex.org/W7252465149) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.21630v1) · [💻 Code](https://github.com/IBM/swe-kernel-bench) · [📊 Results JSON](../data/results/swe-kernel-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/78c52be6162538da5e9c6f2c7deb2e9fc8020af4) |
 | **Related Benchmarks** | [Search-Engine Bench](search-engine-bench.en.md) · [SpaghettiCodeBench](spaghetticodebench.en.md) · [Spec2Repo](spec2repo.en.md) · [TwinEnv-Bench](twinenv-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

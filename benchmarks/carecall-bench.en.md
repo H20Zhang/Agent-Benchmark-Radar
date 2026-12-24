@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-10` |
 | **Core Focus** | Open τ²-bench hospital front-desk benchmark pairing a synthetic Bengaluru hospital (40 doctors, 2,000 patients, 14 tools, written policy) with 240 matched English/Hinglish tasks that separately grade database accuracy, hidden-emergency escalation, identity privacy, Pass^4 reliability, and noisy 8 kHz telephony ASR loss. |
 | **Evaluation Facets** | `Function and API calling` · `Policy and rule compliance` · `Multi-turn user collaboration` · `Tool safety and injection defense` · `Conversation and long histories` · `Databases and tables` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16375v1) · [💻 Code](https://github.com/surgy-health/carecall-bench) · [📊 Results JSON](../data/results/carecall-bench.json) · [📚 Citations: 0](https://openalex.org/W7250277561) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.16375v1) · [💻 Code](https://github.com/surgy-health/carecall-bench) · [📊 Results JSON](../data/results/carecall-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/e7774a669b950481e144a8733e87c2f142b185ed) |
 | **Related Benchmarks** | [CRM-Agent-Bench](crm-agent-bench.en.md) · [MultiVerse](multiverse.en.md) · [TACT-Bench](tact-bench.en.md) · [τ-bench](tau-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

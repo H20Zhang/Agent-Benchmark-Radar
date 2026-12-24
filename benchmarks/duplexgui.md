@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Computer-Use & GUI Agents · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 跨 WebArena-Verified、AndroidWorld 与 OSWorld-Verified 三平台的并发全双工 GUI 交互基准（473 项基础任务、2,831 条固定交互实例及协调回合），揭示代理在执行中理解用户变更（66–69%）与真实落地执行（18–34%）间的显著鸿沟。 |
 | **评测维度** | `桌面操作系统操控` · `网页交互执行` · `移动端 GUI 操控` · `环境状态核验` · `动态界面与安全鲁棒` · `长程多步界面规划` · `网页与实时搜索` · `多模态与 GUI` · `多源与异构数据` · `执行成功` · `轨迹质量` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26760v1) · [📊 结构化结果 JSON](../data/results/duplexgui.json) · [📚 引用 0](https://openalex.org/W7252688992) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26760v1) · [📊 结构化结果 JSON](../data/results/duplexgui.json) · [📚 引用 2](https://www.semanticscholar.org/paper/92e5a3ff92e2be295b18077326bfb4d7d3b328ae) |
 | **相关评测** | [OSWorld 2.0](osworld-2.md) · [OS-Omni](os-omni.md) · [DeepWork](deepwork.md) · [MyPCBench](mypcbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

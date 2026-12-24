@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-27` |
 | **核心考察** | 在 50 篇 2026 年 7–10 月最新 Cochrane 系统综述衍生的 65 道临床 PICO 问题上，于实时 PubMed/Europe PMC 开放与洁净室双条件下评测文献搜索智能体的证据综合、GRADE 措辞校准与防伪造引用能力。 |
 | **评测维度** | `迭代式搜索` · `实时与变化语料` · `可靠性与鲁棒性` · `文档与语料库` · `网页与实时搜索` · `回答质量` · `检索质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.37125v1) · [💻 代码](https://github.com/agumus/EvidenceAgentBench) · [📦 数据](https://doi.org/10.5281/zenodo.24375031) · [📊 结构化结果 JSON](../data/results/evidenceagentbench.json) · [📚 引用 0](https://openalex.org/W7241582676) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.37125v1) · [💻 代码](https://github.com/agumus/EvidenceAgentBench) · [📦 数据](https://doi.org/10.5281/zenodo.24375031) · [📊 结构化结果 JSON](../data/results/evidenceagentbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/ef2c41151e02434137d67ad173cde5fa98b2d852) |
 | **相关评测** | [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MERRIN](merrin.md) · [UniCoRn](unicorn.md) · [EvidenceQuest](evidencequest.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Tool-Use & Enterprise Workflows · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 蚂蚁集团推出的跨 825 天长周期日常生活委派个人智能体基准（10 位人物、5 人家庭记忆膨胀至 166.8K Token、600 段连续剧集、5 交易账本与 9,459 项服务目录、双层代码+冻结选项裁判），评测 12 款前沿模型，最高成功率为 Gemini-4-Neon 的 78.00%。 |
 | **评测维度** | `业务规则与合规执行` · `多轮用户协同交互` · `职场办公自动化` · `多步 API 组合编程` · `对话与长期历史` · `数据库与表格` · `多源与异构数据` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26010v1) · [📊 结构化结果 JSON](../data/results/lifearcbench.json) · [📚 引用 1](https://openalex.org/W7252632414) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26010v1) · [📊 结构化结果 JSON](../data/results/lifearcbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/61e51d2ca6e27a69e2a9c3a6d88e17b057fec19c) |
 | **相关评测** | [Context2Agent Bench](context2agent-bench.md) · [AτA](ataua.md) · [MultiVerse](multiverse.md) · [Thinkingbox](thinkingbox.md) |
 <!-- BENCHMARK-CARD:END -->
 

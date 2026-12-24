@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Evaluates the construct-utilize-refine lifecycle of enterprise data ontologies across 109 heterogeneous data units (2,748 raw files, 311 audited analytical questions) using data-verified Apache Ossie three-layer gold ontologies and 11 physical-column-anchored metrics. |
 | **Evaluation Facets** | `End-to-end analytics` · `Data understanding and exploration` · `Data engineering and warehouses` · `Business semantics and delivery` · `Databases and tables` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10226v1) · [💻 Code](https://github.com/HKUST-KnowComp/OntologyBench) · [📦 Data](https://huggingface.co/datasets/Eason-nuo/OntologyBench) · [📊 Results JSON](../data/results/ontologybench-enterprise.json) · [📚 Citations: 2](https://openalex.org/W7248824466) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10226v1) · [💻 Code](https://github.com/HKUST-KnowComp/OntologyBench) · [📦 Data](https://huggingface.co/datasets/Eason-nuo/OntologyBench) · [📊 Results JSON](../data/results/ontologybench-enterprise.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/084e33cc22ea6567448f08d4a9290b292fd91f28) |
 | **Related Benchmarks** | [WarehouseReliabilityBench](warehouse-reliability-bench.en.md) · [FDABench2](fdabench2.en.md) · [DAComp](dacomp.en.md) · [DataTrace](datatrace.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

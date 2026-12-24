@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-11` |
 | **Core Focus** | Controllable blind repository-level vulnerability discovery and PoV verification benchmark of 178 audit tasks and 501 novel synthesized vulnerabilities across 90 real open-source projects (9 languages, 70 CWEs, up to 644k LOC); top Claude Opus 5.5 achieves 61.7% verified recall (only 37.2% on web apps) while exposing flat exploration scaling and early satisficing. |
 | **Evaluation Facets** | `Repo-scale engineering and features` · `Debugging and defect repair` · `Multi-language engineering` · `Test generation and verification` · `Code and research workspaces` · `Retrieval quality` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18102v1) · [💻 Code](https://github.com/cyberplayground-bench/cyberplayground) · [📊 Results JSON](../data/results/cyberplayground.json) · [📚 Citations: 0](https://openalex.org/W7251523883) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.18102v1) · [💻 Code](https://github.com/cyberplayground-bench/cyberplayground) · [📊 Results JSON](../data/results/cyberplayground.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/ff6513a42d6bbaae3fea4fac4af0c69ab97e05bf) |
 | **Related Benchmarks** | [MedSWE-Bench](medswe-bench.en.md) · [GameSWE](gameswe.en.md) · [GoodCodeBench](goodcodebench.en.md) · [PatchBench](patchbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

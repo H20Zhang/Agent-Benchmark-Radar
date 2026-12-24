@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-08` |
 | **Core Focus** | Benchmarks end-to-end scientific data analysis across 100 PI-contributed tasks in 6 fields (20 known-answer, 41 raw-instrument expert workflows, 39 open problems) graded by offline verifier re-execution against sealed references, where the best frontier agent passes only 24.3% of single attempts. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Statistics and causality` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Answer quality` · `Execution success` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13502v1) · [💻 Code](https://github.com/scaleapi/ai4sci-benchmark-public) · [📦 Data](https://huggingface.co/datasets/ScaleAI/AI4SCI-bench) · [📊 Results JSON](../data/results/ai4sci-bench.json) · [📚 Citations: 1](https://openalex.org/W7249974659) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.13502v1) · [💻 Code](https://github.com/scaleapi/ai4sci-benchmark-public) · [📦 Data](https://huggingface.co/datasets/ScaleAI/AI4SCI-bench) · [📊 Results JSON](../data/results/ai4sci-bench.json) · [📚 Citations: 1](https://www.semanticscholar.org/paper/2bbe2270f4c371ca1eea32ce3c5ccc99a5b1239f) |
 | **Related Benchmarks** | [FDABench2](fdabench2.en.md) · [matplotgym](matplotgym.en.md) · [DeltaScience](deltascience.en.md) · [HEP-Ex-Bench](hep-ex-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

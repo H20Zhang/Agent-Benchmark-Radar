@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | CIDR 2027 推出的 69 份脏乱 CSV 整表语义重建基准，对比传统解析器与三类智能体解析架构，揭示非崩溃率掩盖的静默摄取错误（混合解析 84.1% vs CleverCSV 55.1%）。 |
 | **评测维度** | `数据代码生成` · `数据理解与探索` · `数据工程与 Warehouse` · `文档与语料库` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13274v1) · [💻 代码](https://github.com/utndatasystems/csvstorm) · [📦 数据](https://huggingface.co/datasets/csvstorm/csvstorm) · [🌐 项目](https://github.com/utndatasystems/agentic-parsing) · [📊 结构化结果 JSON](../data/results/csvstorm.json) · [📚 引用 0](https://openalex.org/W7249747585) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.13274v1) · [💻 代码](https://github.com/utndatasystems/csvstorm) · [📦 数据](https://huggingface.co/datasets/csvstorm/csvstorm) · [🌐 项目](https://github.com/utndatasystems/agentic-parsing) · [📊 结构化结果 JSON](../data/results/csvstorm.json) · [📚 引用 0](https://www.semanticscholar.org/paper/c01245c5ad91b01199610e47483ae41d8df39aff) |
 | **相关评测** | [CleanBench](cleanbench.md) · [FDABench2](fdabench2.md) · [AI4Sci-Bench](ai4sci-bench.md) · [DataTrace](datatrace.md) |
 <!-- BENCHMARK-CARD:END -->
 

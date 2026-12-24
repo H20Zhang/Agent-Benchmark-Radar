@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-14` |
 | **核心考察** | 以 300 道十类统计欺骗原始表格任务评测数据代理的证据感知声明裁决与选择性可视化能力，揭示聚合统计掩盖关键结构时的证据失效瓶颈。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `数据理解与探索` · `统计与因果` · `代码与研究仓库` · `回答质量` · `轨迹质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22335v1) · [📊 结构化结果 JSON](../data/results/structreveal-bench.json) · [📚 引用 0](https://openalex.org/W7252399409) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.22335v1) · [📊 结构化结果 JSON](../data/results/structreveal-bench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/4dea36fcf91180e31af8e9a713d0267302194803) |
 | **相关评测** | [AI4Sci-Bench](ai4sci-bench.md) · [MariBench](maribench.md) · [StatValidBench](statvalidbench.md) · [FDABench2](fdabench2.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | Data Agents · 🔭 前沿 (Frontier) · `2026-12-08` |
 | **核心考察** | 面向可执行科研递归自我改进的 80 题六领域基准（35 公开 + 45 私有），以 12 小时自主迭代、密封隐藏输入验证与 0/60/100 参考锚点标度评测 19 套模型—框架系统，最强得分仅 48.7。 |
 | **评测维度** | `数据代码生成` · `端到端分析` · `ML Engineering` · `代码与研究仓库` · `执行成功` · `鲁棒性与安全` · `效率与成本` · `确定性指标` · `可执行验证` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12838v1) · [💻 代码](https://github.com/aiming-lab/RSI-Exam) · [📦 数据](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0) · [🏆 榜单](https://rsi-exam.ai/) · [📊 结构化结果 JSON](../data/results/rsi-exam.json) · [📚 引用 5](https://openalex.org/W7249488504) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.12838v1) · [💻 代码](https://github.com/aiming-lab/RSI-Exam) · [📦 数据](https://huggingface.co/datasets/RSI-Exam/RSI-Exam-1.0) · [🏆 榜单](https://rsi-exam.ai/) · [📊 结构化结果 JSON](../data/results/rsi-exam.json) · [📚 引用 10](https://www.semanticscholar.org/paper/e950c9b9bcc4b4c03893f5b24cb7fcc42f2ecd5e) |
 | **相关评测** | [DeltaScience](deltascience.md) · [AutoResearch Arena](autoresearch-arena.md) · [RecurSciBench](recurscibench.md) · [DA-Code](da-code.md) |
 <!-- BENCHMARK-CARD:END -->
 

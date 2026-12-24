@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-13` |
 | **核心考察** | 首个经独立 OCR 可读性标定的视觉文档检索退化鲁棒性基准，在 13,551 页文档（ViDoRe V1、财务难集与 1,600 张相似模板页）上施以 12 类 × 4 强度网格并评测 15 套系统，揭示财务页失焦模糊下 nDCG@5 暴跌 90.3% 与单向量模型模板盲区。 |
 | **评测维度** | `相关性与召回` · `多模态检索` · `可靠性与鲁棒性` · `文档与语料库` · `检索质量` · `鲁棒性与安全` · `确定性指标` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20428v1) · [💻 代码](https://github.com/utkarsh-lal/degradis) · [📦 数据](https://huggingface.co/datasets/utkarsh-lal/degradis) · [📊 结构化结果 JSON](../data/results/degradis.json) · [📚 引用 0](https://openalex.org/W7252469884) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.20428v1) · [💻 代码](https://github.com/utkarsh-lal/degradis) · [📦 数据](https://huggingface.co/datasets/utkarsh-lal/degradis) · [📊 结构化结果 JSON](../data/results/degradis.json) · [📚 引用 0](https://www.semanticscholar.org/paper/321d23d7d4c2f4b50bd31edc04dfa721f216b848) |
 | **相关评测** | [MERRIN](merrin.md) · [BEIR](beir.md) · [LeakDojo](leakdojo.md) · [MExAS](mexas.md) |
 <!-- BENCHMARK-CARD:END -->
 

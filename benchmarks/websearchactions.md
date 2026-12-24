@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-16` |
 | **核心考察** | 从开放网页 schema.org SearchAction 标记构建 794 万站内搜索端点注册表与 13 万已验证站点核心，实证 Brave 通用搜索漏检 64% 站内前十结果，并发布 586 题联邦站点选择基准（BM25 仅 0.276 vs. LLM 重排 0.669 nDCG@10）。 |
 | **评测维度** | `相关性与召回` · `迭代式搜索` · `实时与变化语料` · `网页与实时搜索` · `多源与异构数据` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26861v1) · [💻 代码](https://github.com/AAIRE-Agents-AI-and-Retrieval/websearchactions) · [📦 数据](https://huggingface.co/datasets/aaire/websearchactions) · [📊 结构化结果 JSON](../data/results/websearchactions.json) · [📚 引用 0](https://openalex.org/W7252747778) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.26861v1) · [💻 代码](https://github.com/AAIRE-Agents-AI-and-Retrieval/websearchactions) · [📦 数据](https://huggingface.co/datasets/aaire/websearchactions) · [📊 结构化结果 JSON](../data/results/websearchactions.json) · [📚 引用 0](https://www.semanticscholar.org/paper/a22104669e555f00d3ce6d7d21aa8a9b518cd4ff) |
 | **相关评测** | [MERRIN](merrin.md) · [EvoBrowseComp](evobrowsecomp.md) · [LiveBrowseComp](livebrowsecomp.md) · [BrowseComp-Plus](browsecomp-plus.md) |
 <!-- BENCHMARK-CARD:END -->
 

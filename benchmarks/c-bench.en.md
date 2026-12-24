@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Condition-aware agent trajectory compliance benchmark with 35,375 ternary step-level verdicts (satisfied/violated/inactive) across Banking, Clinical, Web Shopping, and Code using minimal single-state contrast pairs, exposing 5.33%–18.58% Pair-Exact across 11 LLM judges vs. 85.62% human experts. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Workplace automation` · `Tool safety and injection defense` · `Multi-source and heterogeneous data` · `Offline execution traces` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25888v1) · [💻 Code](https://github.com/zhcz328/C-Bench) · [📊 Results JSON](../data/results/c-bench.json) · [📚 Citations: 5](https://openalex.org/W7252632546) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.25888v1) · [💻 Code](https://github.com/zhcz328/C-Bench) · [📊 Results JSON](../data/results/c-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/f5a52236b40da2badb7f04ae9c05881ecb666d4d) |
 | **Related Benchmarks** | [AS1Bench](as1bench.en.md) · [RudderBench](rudderbench.en.md) · [VerticalExploit (VertEx)](verticalexploit.en.md) · [CoworkerBench](coworkerbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

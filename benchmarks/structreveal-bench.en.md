@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-14` |
 | **Core Focus** | Benchmarks evidence-aware claim adjudication across 300 statistically deceptive raw-table tasks (10 deception types, 5 workflow demands including a visualization-driven subset), exposing evidential failures when aggregate summaries mask hidden structure. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Data understanding and exploration` · `Statistics and causality` · `Code and research workspaces` · `Answer quality` · `Trajectory quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22335v1) · [📊 Results JSON](../data/results/structreveal-bench.json) · [📚 Citations: 0](https://openalex.org/W7252399409) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.22335v1) · [📊 Results JSON](../data/results/structreveal-bench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/4dea36fcf91180e31af8e9a713d0267302194803) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [MariBench](maribench.en.md) · [StatValidBench](statvalidbench.en.md) · [FDABench2](fdabench2.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

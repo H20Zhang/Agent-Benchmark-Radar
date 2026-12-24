@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-07` |
 | **Core Focus** | Evidence-linked benchmark for autonomous ML and computational research agents across 5 tasks (4 from-scratch, 1 PPO starter), 7 native-workflow frameworks, and 4 backbones (140 conditions, 125 valid), pairing task scores with trajectories, 6D process audits, and reliability checks. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `ML engineering` · `Code and research workspaces` · `Execution success` · `Trajectory quality` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10395v1) · [💻 Code](https://github.com/agentos-openlab/researchclaweval-arena) · [🏆 Leaderboard](https://agentos-openlab.github.io/autoresearch-arena/) · [📊 Results JSON](../data/results/autoresearch-arena.json) · [📚 Citations: 0](https://openalex.org/W7248818134) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.10395v1) · [💻 Code](https://github.com/agentos-openlab/researchclaweval-arena) · [🏆 Leaderboard](https://agentos-openlab.github.io/autoresearch-arena/) · [📊 Results JSON](../data/results/autoresearch-arena.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/18bc2bd596ae0c5c8947b1c218d547868668fc61) |
 | **Related Benchmarks** | [RSI-Exam 1.0](rsi-exam.en.md) · [DA-Code](da-code.en.md) · [DeltaScience](deltascience.en.md) · [RSI4S-Bench](rsi4s-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

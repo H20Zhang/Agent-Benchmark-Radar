@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-11-28` |
 | **核心考察** | 在 100 组无先验虚构弱源场景（20 领域 × 3 拓扑）、96 组独立一手对照及 100 组纯引用边重连探针上，诊断研究智能体的源依赖引用洗白与溯源交接失效。 |
 | **评测维度** | `推理密集检索` · `轨迹诊断` · `可靠性与鲁棒性` · `文档与语料库` · `多源与异构数据` · `回答质量` · `鲁棒性与安全` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38579v1) · [💻 代码](https://github.com/Jiajun-Jiao/launderbench) · [📦 数据](https://github.com/Jiajun-Jiao/launderbench/tree/main/outputs/society) · [📊 结构化结果 JSON](../data/results/launderbench.json) · [📚 引用 2](https://openalex.org/W7241948731) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2611.38579v1) · [💻 代码](https://github.com/Jiajun-Jiao/launderbench) · [📦 数据](https://github.com/Jiajun-Jiao/launderbench/tree/main/outputs/society) · [📊 结构化结果 JSON](../data/results/launderbench.json) · [📚 引用 0](https://www.semanticscholar.org/paper/855eb9649fa499b66933158ea265e4f33e8e8855) |
 | **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [Snapshot Compatibility Audit](snapshot-compatibility-audit.md) · [MC-Search](mc-search.md) · [EvidenceQuest](evidencequest.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Long-horizon personal everyday-life delegation benchmark spanning 600 consecutive episodes over 825 simulated days (10 personas, household memory growing 9.2K to 166.8K tokens, 5 transactional ledgers, 9,459 services, clock-triggered proactive events, and bidirectional authorization) evaluated across 12 frontier models. |
 | **Evaluation Facets** | `Policy and rule compliance` · `Multi-turn user collaboration` · `Workplace automation` · `Multi-step API composition` · `Conversation and long histories` · `Databases and tables` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26010v1) · [📊 Results JSON](../data/results/lifearcbench.json) · [📚 Citations: 1](https://openalex.org/W7252632414) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26010v1) · [📊 Results JSON](../data/results/lifearcbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/61e51d2ca6e27a69e2a9c3a6d88e17b057fec19c) |
 | **Related Benchmarks** | [Context2Agent Bench](context2agent-bench.en.md) · [AτA](ataua.en.md) · [MultiVerse](multiverse.en.md) · [Thinkingbox](thinkingbox.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

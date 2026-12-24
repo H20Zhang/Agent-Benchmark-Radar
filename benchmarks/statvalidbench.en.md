@@ -17,7 +17,7 @@
 | **Area & Stage** | Data Agents · 🔭 Frontier · `2026-12-16` |
 | **Core Focus** | Benchmarks whether data-analysis agents produce statistically supported conclusions across 72 controlled simulation tasks (6 study-design pitfalls with executable keys) and 20 expert-confirmed public-data tasks, separating workflow completion from valid statistical inference. |
 | **Evaluation Facets** | `Data code generation` · `End-to-end analytics` · `Statistics and causality` · `Code and research workspaces` · `Answer quality` · `Execution success` · `Robustness and safety` · `Deterministic metric` · `Executable verification` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26972v1) · [💻 Code](https://github.com/liangyou03/StatValidBench) · [📊 Results JSON](../data/results/statvalidbench.json) · [📚 Citations: 0](https://openalex.org/W7252746434) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.26972v1) · [💻 Code](https://github.com/liangyou03/StatValidBench) · [📊 Results JSON](../data/results/statvalidbench.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/bad967a4fc6dce3dfc5a738a4166f3117e9b260d) |
 | **Related Benchmarks** | [AI4Sci-Bench](ai4sci-bench.en.md) · [DeltaScience](deltascience.en.md) · [HEP-Ex-Bench](hep-ex-bench.en.md) · [StructReveal-Bench](structreveal-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-09` |
 | **核心考察** | 以 31,089 道双侧审计多跳查询与 369,281 段维基语料，围绕真值证据球冠最小角半径“证据分散度”压力测试多证据 RAG 检索的单向量覆盖瓶颈。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `可靠性与鲁棒性` · `文档与语料库` · `回答质量` · `检索质量` · `确定性指标` · `LLM Judge` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.14861v1) · [📦 数据](https://huggingface.co/datasets/Sahngmin/SpreadRAG) · [📊 结构化结果 JSON](../data/results/spreadrag.json) · [📚 引用 0](https://openalex.org/W7250243002) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.14861v1) · [📦 数据](https://huggingface.co/datasets/Sahngmin/SpreadRAG) · [📊 结构化结果 JSON](../data/results/spreadrag.json) · [📚 引用 0](https://www.semanticscholar.org/paper/dc35dce3cf69b22f5677c57d23d5a0b2f34ed285) |
 | **相关评测** | [EnterpriseRAG-Bench](enterpriserag-bench.md) · [RELEVER](relever.md) · [MERRIN](merrin.md) · [T²-RAGBench](t2-ragbench.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **Area & Stage** | Coding & SWE Agents · 🔭 Frontier · `2026-12-15` |
 | **Core Focus** | Long-horizon black-box autonomous GUI software testing benchmark spanning 110 mature Linux desktop applications and 2,312 reproduced historical bugs under 6-hour Harbor VM budgets without source code; across 21 configs of 11 frontier models, top GPT-6.2-Astra (max) discovers only 13.06% of bugs, exposing test-scenario design, GUI control, and audiovisual perception bottlenecks. |
 | **Evaluation Facets** | `Debugging and defect repair` · `Test generation and verification` · `Code and research workspaces` · `Multimodal and GUI` · `Retrieval quality` · `Execution success` · `Trajectory quality` · `LLM judge` · `Human evaluation` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23840v1) · [💻 Code](https://github.com/Einsia/SWE-sweep-GUI) · [📦 Data](https://huggingface.co/datasets/Einsia/SWE-sweep-GUI) · [📊 Results JSON](../data/results/swe-sweep-gui.json) · [📚 Citations: 0](https://openalex.org/W7252496212) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.23840v1) · [💻 Code](https://github.com/Einsia/SWE-sweep-GUI) · [📦 Data](https://huggingface.co/datasets/Einsia/SWE-sweep-GUI) · [📊 Results JSON](../data/results/swe-sweep-gui.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/88606dc7daae457dd063bf687b8243919036f694) |
 | **Related Benchmarks** | [CyberPlayground](cyberplayground.en.md) · [VeilPRBench](veilprbench.en.md) · [LiveCodeBench](livecodebench.en.md) · [MedSWE-Bench](medswe-bench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

@@ -17,7 +17,7 @@
 | **领域与演进阶段** | RAG / Agentic Retrieval · 🔭 前沿 (Frontier) · `2026-12-11` |
 | **核心考察** | 首个基于 USPTO 审查员引证的多模态外观设计专利现有技术检索基准（329 份 100% 人工复核 §102/§103 驳回意见书、8,133 件时间过滤候选池），揭示全局视觉相似度严重失灵且最优多模态延迟交互方法 DALI 在 §103 仅达 29.5%–30.3% mAP@10。 |
 | **评测维度** | `相关性与召回` · `推理密集检索` · `多模态检索` · `文档与语料库` · `检索质量` · `确定性指标` · `人工评估` |
-| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18571v1) · [📦 数据](https://huggingface.co/datasets/red-oa/red-oa) · [📊 结构化结果 JSON](../data/results/red-oa.json) · [📚 引用 0](https://openalex.org/W7251695604) |
+| **原始资源** | [📄 论文](https://arxiv.org/abs/2612.18571v1) · [📦 数据](https://huggingface.co/datasets/red-oa/red-oa) · [📊 结构化结果 JSON](../data/results/red-oa.json) · [📚 引用 0](https://www.semanticscholar.org/paper/d8dec92734a51885ef7d7b56026e9bc556db7398) |
 | **相关评测** | [MC-Search](mc-search.md) · [MERRIN](merrin.md) · [MuDABench](mudabench.md) · [Bright-Pro](bright-pro.md) |
 <!-- BENCHMARK-CARD:END -->
 

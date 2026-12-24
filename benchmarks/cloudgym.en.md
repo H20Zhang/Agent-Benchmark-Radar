@@ -17,7 +17,7 @@
 | **Area & Stage** | Tool-Use & Enterprise Workflows · 🔭 Frontier · `2026-09-30` |
 | **Core Focus** | Evaluates autonomous cloud agents on 102 live shared multi-tenant AWS infrastructure cases (19 services, 65 resource types) with deterministic OPA Rego semantic oracles and an MCP operator-consultation tool, exposing a collapse from 96%–97% isolated pass rate to 18.6%–34.3% under realistic shared-tenant conflicts. |
 | **Evaluation Facets** | `MCP and multi-tool orchestration` · `Policy and rule compliance` · `Enterprise workflows and CRM` · `Workplace automation` · `Tool safety and injection defense` · `Code and research workspaces` · `Multi-source and heterogeneous data` · `Execution success` · `Robustness and safety` · `Efficiency and cost` · `Deterministic metric` · `Executable verification` |
-| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19067v1) · [💻 Code](https://github.com/Lmh-java/CloudGym) · [📊 Results JSON](../data/results/cloudgym.json) · [📚 Citations: 0](https://openalex.org/W7252307490) |
+| **Primary Artifacts** | [📄 Paper](https://arxiv.org/abs/2612.19067v1) · [💻 Code](https://github.com/Lmh-java/CloudGym) · [📊 Results JSON](../data/results/cloudgym.json) · [📚 Citations: 0](https://www.semanticscholar.org/paper/21f1c1e8020f2be53bd94fbee46051498fce3dc6) |
 | **Related Benchmarks** | [EnterpriseOps-Gym](enterpriseops-gym.en.md) · [EnterpriseSim](enterprisesim.en.md) · [VerticalExploit (VertEx)](verticalexploit.en.md) · [EconSecBench](econsecbench.en.md) |
 <!-- BENCHMARK-CARD:END -->
 

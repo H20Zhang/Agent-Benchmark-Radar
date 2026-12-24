@@ -15,7 +15,7 @@
 | **Area & Stage** | Agent Memory · 🔭 Frontier · `2026-07†` |
 | **Core Focus** | Evaluates whether evolving user memory makes an agent recognize implicit personalized risks and correctly track when those risks change or resolve. |
 | **Evaluation Facets** | `Long-term recall` · `State update` · `User state and personalization` · `Lifecycle integrity` · `Conversation and long histories` · `Retrieval quality` · `Robustness and safety` · `Deterministic metric` · `LLM judge` |
-| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📊 Results JSON](../data/results/permemsafe.json) · [📚 Citations: 8](https://openalex.org/W7166818556) |
+| **Primary Artifacts** | [📄 Paper](https://aclanthology.org/2026.findings-acl.320/) · [💻 Code](https://github.com/Greysahy/permemsafe) · [📊 Results JSON](../data/results/permemsafe.json) · [📚 Citations: 7](https://www.semanticscholar.org/paper/e9ceaad85060375e02926322f959a6285a891cac) |
 | **Related Benchmarks** | [HEAMS](heams.en.md) · [Beyond Recall](beyond-recall.en.md) · [MemCtrl](memctrl.en.md) · [LifeTrail](lifetrail.en.md) |
 <!-- BENCHMARK-CARD:END -->
 
