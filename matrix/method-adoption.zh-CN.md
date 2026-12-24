@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 论文方法采用图谱与基准进展总览
 
-[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](method-adoption.md)
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](method-adoption.md)
 
 **浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · [评测热度](../views/most-tested.zh-CN.md) · [可执行](../library/by-facet.md#open-executable-ready)<br>
 **分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · **方法** · [研究机会](../docs/opportunities.md#open-opportunities)

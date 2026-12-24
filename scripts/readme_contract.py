@@ -293,7 +293,7 @@ def validate(zh, en, records):
         for word in ('## 最新条目深读', '## Three Areas', '## 三个方向的演化'):
             if word in text:
                 fail('retired reader surface returned: ' + word)
-        base = f'https://h20zhang.github.io/Agent-Benchmark-Radar/?lang={lang}&benchmark='
+        base = f'https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang={lang}&benchmark='
         if text.count('&benchmark=') != len(records):
             fail('expected one explorer link per benchmark')
         for area in AREAS:

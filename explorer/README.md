@@ -4,8 +4,8 @@ Zero-build, zero-dependency, bilingual (**English / 简体中文**), Light/Dark 
 
 零构建、零外部依赖、支持 **English / 简体中文** 与浅色/深色主题自适应的 **Agent Benchmark Radar** 静态交互式评测浏览器。
 
-- **Live Web App (English):** https://h20zhang.github.io/Agent-Benchmark-Radar/
-- **在线交互网页（简体中文）：** https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh
+- **Live Web App (English):** https://h20zhang.github.io/Awesome-Agent-Benchmarks/
+- **在线交互网页（简体中文）：** https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh
 
 ---
 
@@ -37,8 +37,8 @@ No `npm install`, no bundler, and no external CDN scripts are required — works
 | View / 视图 | How to use it / 使用方式 |
 | --- | --- |
 | Benchmarks / 基准 | Search by name or task. Use Filters for domain and date on mobile. Choose the order next to search or tap a column heading. 手机端点「筛选」选领域和时间。点搜索框右侧的排序项或表头调整顺序。 |
-| Methods / 方法 | [Compare Mem0 and A-Mem on LifeTrail](https://h20zhang.github.io/Agent-Benchmark-Radar/explorer/?tab=methods&on=lifetrail&item=mem0&item=a-mem&scores=1). Each row shares a base model. 点「同一底座」可固定整张表的底座模型。 |
-| Models / 模型 | [Compare GPT-4o and Gemini 2.5 Pro with the same method](https://h20zhang.github.io/Agent-Benchmark-Radar/explorer/?tab=models&method=multi-turn-tool-agent&item=gpt-4o&item=gemini-2-5-pro&scores=1). 点「同一方法」可固定整张表的方法。 |
+| Methods / 方法 | [Compare Mem0 and A-Mem on LifeTrail](https://h20zhang.github.io/Awesome-Agent-Benchmarks/explorer/?tab=methods&on=lifetrail&item=mem0&item=a-mem&scores=1). Each row shares a base model. 点「同一底座」可固定整张表的底座模型。 |
+| Models / 模型 | [Compare GPT-4o and Gemini 2.5 Pro with the same method](https://h20zhang.github.io/Awesome-Agent-Benchmarks/explorer/?tab=models&method=multi-turn-tool-agent&item=gpt-4o&item=gemini-2-5-pro&scores=1). 点「同一方法」可固定整张表的方法。 |
 
 Resetting filters keeps the current order. In Models and Methods, tap the name or number column to sort. With a benchmark selected, the number column shows its score.
 

@@ -1,7 +1,7 @@
 <a id="top"></a>
 # 📈 按评测热度与学术引用排序
 
-[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Agent-Benchmark-Radar/?lang=zh) · [English](most-tested.md)
+[首页](../README.zh-CN.md) · [在线检索](https://h20zhang.github.io/Awesome-Agent-Benchmarks/?lang=zh) · [English](most-tested.md)
 
 **浏览** · [前沿](../views/frontier.zh-CN.md) · [时间线](../library/timeline.md) · **评测热度** · [可执行](../library/by-facet.md#open-executable-ready)<br>
 **分析** · [模型](../matrix/model-x-benchmark.zh-CN.md) · [方法](../matrix/method-adoption.zh-CN.md) · [研究机会](../docs/opportunities.md#open-opportunities)

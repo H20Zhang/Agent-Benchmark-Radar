@@ -1,7 +1,7 @@
 <a id="top"></a>
 # Multi-Dimension Facet & Executable Index
 
-[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](by-facet.md)
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Awesome-Agent-Benchmarks/) · [简体中文](by-facet.md)
 
 **Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · [Most tested](../views/most-tested.md) · **Executable**<br>
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · [Methods](../matrix/method-adoption.md) · [Research gaps](../docs/opportunities.en.md#open-opportunities)

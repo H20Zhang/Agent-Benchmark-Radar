@@ -799,7 +799,7 @@ function stageLabel(role) {
   return t(`stages.${role || 'frontier'}`);
 }
 
-const GITHUB_BLOB_BASE = 'https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/';
+const GITHUB_BLOB_BASE = 'https://github.com/H20Zhang/Awesome-Agent-Benchmarks/blob/main/';
 
 function repoDocHref(relPath) {
   const host = typeof window !== 'undefined' && window.location ? window.location.hostname : '';

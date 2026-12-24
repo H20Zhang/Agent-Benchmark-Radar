@@ -1,7 +1,7 @@
 <a id="top"></a>
 # Paper / Method Adoption Atlas & Benchmark Progress
 
-[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Agent-Benchmark-Radar/) · [简体中文](method-adoption.zh-CN.md)
+[Home](../README.md) · [Live Explorer](https://h20zhang.github.io/Awesome-Agent-Benchmarks/) · [简体中文](method-adoption.zh-CN.md)
 
 **Browse** · [Frontier](../views/frontier.md) · [Timeline](../library/timeline.en.md) · [Most tested](../views/most-tested.md) · [Executable](../library/by-facet.en.md#open-executable-ready)<br>
 **Analyze** · [Models](../matrix/model-x-benchmark.md) · **Methods** · [Research gaps](../docs/opportunities.en.md#open-opportunities)

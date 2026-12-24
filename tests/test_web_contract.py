@@ -3,7 +3,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_URL = "https://h20zhang.github.io/Agent-Benchmark-Radar/"
+SITE_URL = "https://h20zhang.github.io/Awesome-Agent-Benchmarks/"
 STANDALONE_LIB_MODULES = (
     "publication.mjs",
     "readme-localization.mjs",

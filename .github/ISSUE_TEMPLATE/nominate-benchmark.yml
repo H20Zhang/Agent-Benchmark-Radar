@@ -6,10 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for nominating a benchmark! Please review [CURATION.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CURATION.md) before submitting.
+        Thank you for nominating a benchmark! Please review [CURATION.md](https://github.com/H20Zhang/Awesome-Agent-Benchmarks/blob/main/CURATION.md) before submitting.
         We include works that introduce a **reusable evaluation object** (task, environment, dataset, protocol, diagnostic, or evaluator), not method papers that only report scores on existing benchmarks.
 
-        感谢提名！提交前请参考 [CURATION.md](https://github.com/H20Zhang/Agent-Benchmark-Radar/blob/main/CURATION.md)。本仓库收录**可复用的评测对象**，不收录仅在现有基准上汇报结果的方法论文。
+        感谢提名！提交前请参考 [CURATION.md](https://github.com/H20Zhang/Awesome-Agent-Benchmarks/blob/main/CURATION.md)。本仓库收录**可复用的评测对象**，不收录仅在现有基准上汇报结果的方法论文。
 
   - type: input
     id: benchmark_name
